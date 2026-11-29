@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "old_file": "规则实验原始记录.json（第1版，2026-11-22）",
+  "new_file": "规则实验原始记录_2026-11-29.json（第2版）",
+  "change": "engine.py 原句填空改为在词边界或“是/为”之后挖空；选题、覆盖与补题逻辑未改",
+  "strategy_rows": 36,
+  "metric_rows_changed": [],
+  "review_questions": {
+    "old": 19,
+    "new": 19,
+    "unchanged": 19,
+    "changed": 0,
+    "unmatched_old": []
+  },
+  "changed_questions": [],
+  "all_questions": {
+    "compared": 135,
+    "identical": 135
+  },
+  "conclusion": "36组策略结果的指标和全部135道题的题干、答案与第1版逐字一致：实验材料中的题目均为逗号切分或定义题，未触发被修改的中点切分。第1版结论与规则实验与人工核对表.xlsx中19道待核对题仍然有效，无需重做核对表。",
+  "protocol_fields_changed": [
+    "version",
+    "date",
+    "code_sha256",
+    "revision"
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "date": "2026-11-22",
+  "file": "基本逻辑运算.pptx",
+  "pages": [
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "annotation": "Codex辅助审阅原始页面；不是学生或导师人工金标准",
+  "sample": {
+    "pages": 11,
+    "skipped": [],
+    "points": [
+      {
+        "id": "K5",
+        "name": "第2页要点",
+        "evidence": [
+          {
+            "page": 2,
+            "title": "",
+            "text": "电路状态表",
+            "fact": "电路状态表",
+            "defined": false,
+            "order": 7
+          },
+          {
+            "page": 2,
+            "title": "",
+            "text": "开关S1",
+            "fact": "开关S1",
+            "defined": false,
+            "order": 8
+          },
+          {
+            "page": 2,
+            "title": "",
+            "text": "开关S2",
+            "fact": "开关S2",
+            "defined": false,
+            "order": 9
+          },
+          {
+            "page": 2,
+            "title": "",
+            "text": "１．与运算",
+            "fact": "１．与运算",
+            "defined": false,
+            "order": 10
+          },
+          {
+            "page": 2,
+            "title": "",
+            "text": "与逻辑举例",
+            "fact": "与逻辑举例",
+            "defined": false,
+            "order": 12
+          }
+        ]
+      },
+      {
+        "id": "K6",
+        "name": "(1) 与逻辑",
+        "evidence": [
+          {
+            "page": 2,
+            "title": "",
+            "text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "fact": "只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "defined": true,
+            "order": 11
+          }
+        ]
+      },
+      {
+        "id": "K7",
+        "name": "第3页要点",
+        "evidence": [
+          {
+            "page": 3,
+            "title": "",
+            "text": "逻辑真值表",
+            "fact": "逻辑真值表",
+            "defined": false,
+            "order": 13
+          },
+          {
+            "page": 3,
+            "title": "",
+            "text": "与逻辑举例状态表",
+            "fact": "与逻辑举例状态表",
+            "defined": false,
+            "order": 14
+          },
+          {
+            "page": 3,
+            "title": "",
+            "text": "开关S1",
+            "fact": "开关S1",
+            "defined": false,
+            "order": 15
+          },
+          {
+            "page": 3,
+            "title": "",
+            "text": "开关S2",
+            "fact": "开关S2",
+            "defined": false,
+            "order": 16
+          },
+          {
+            "page": 3,
+            "title": "",
+            "text": "逻辑表达式",
+            "fact": "逻辑表达式",
+            "defined": false,
+            "order": 17
+          },
+          {
+            "page": 3,
+            "title": "",
+            "text": "与逻辑符号",
+            "fact": "与逻辑符号",
+            "defined": false,
+            "order": 19
+          },
+          {
+            "page": 3,
+            "title": "",
+            "text": "１．与运算",
+            "fact": "１．与运算",
+            "defined": false,
+            "order": 20
+          }
+        ]
+      },
+      {
+        "id": "K8",
+        "name": "与逻辑",
+        "evidence": [
+          {
+            "page": 3,
+            "title": "",
+            "text": "与逻辑： L = A ·Ｂ= AB",
+            "fact": "L = A ·Ｂ= AB",
+            "defined": true,
+            "order": 18
+          }
+        ]
+      },
+      {
+        "id": "K9",
+        "name": "第4页要点",
+        "evidence": [
+          {
+            "page": 4,
+            "title": "",
+            "text": "电路状态表",
+            "fact": "电路状态表",
+            "defined": false,
+            "order": 21
+          },
+          {
+            "page": 4,
+            "title": "",
+            "text": "开关S1",
+            "fact": "开关S1",
+            "defined": false,
+            "order": 22
+          },
+          {
+            "page": 4,
+            "title": "",
+            "text": "开关S2",
+            "fact": "开关S2",
+            "defined": false,
+            "order": 23
+          },
+          {
+            "page": 4,
+            "title": "",
+            "text": "２、或运算",
+            "fact": "２、或运算",
+            "defined": false,
+            "order": 24
+          },
+          {
+            "page": 4,
+            "title": "",
+            "text": "只要在决定某一事件的各种条件中，有一个或几个条件具备时，这一事件就会发生。这种因果关系称为或逻辑关系。",
+            "fact": "只要在决定某一事件的各种条件中，有一个或几个条件具备时，这一事件就会发生。这种因果关系称为或逻辑关系。",
+            "defined": false,
+            "order": 25
+          },
+          {
+            "page": 4,
+            "title": "",
+            "text": "或逻辑举例",
+            "fact": "或逻辑举例",
+            "defined": false,
+            "order": 26
+          }
+        ]
+      },
+      {
+        "id": "K12",
+        "name": "第6页要点",
+        "evidence": [
+          {
+            "page": 6,
+            "title": "",
+            "text": "非逻辑举例状态表",
+            "fact": "非逻辑举例状态表",
+            "defined": false,
+            "order": 35
+          },
+          {
+            "page": 6,
+            "title": "",
+            "text": "3. 非运算",
+            "fact": "3. 非运算",
+            "defined": false,
+            "order": 36
+          },
+          {
+            "page": 6,
+            "title": "",
+            "text": "事件发生的条件具备时，事件不会发生；事件发生的条件不具备时，事件发生。这种因果关系称为非逻辑关系。",
+            "fact": "事件发生的条件具备时，事件不会发生；事件发生的条件不具备时，事件发生。这种因果关系称为非逻辑关系。",
+            "defined": false,
+            "order": 37
+          },
+          {
+            "page": 6,
+            "title": "",
+            "text": "非逻辑举例",
+            "fact": "非逻辑举例",
+            "defined": false,
+            "order": 38
+          }
+        ]
+      },
+      {
+        "id": "K13",
+        "name": "第7页要点",
+        "evidence": [
+          {
+            "page": 7,
+            "title": "",
+            "text": "非逻辑真值表",
+            "fact": "非逻辑真值表",
+            "defined": false,
+            "order": 39
+          },
+          {
+            "page": 7,
+            "title": "",
+            "text": "非逻辑符号",
+            "fact": "非逻辑符号",
+            "defined": false,
+            "order": 40
+          },
+          {
+            "page": 7,
+            "title": "",
+            "text": "逻辑表达式",
+            "fact": "逻辑表达式",
+            "defined": false,
+            "order": 41
+          },
+          {
+            "page": 7,
+            "title": "",
+            "text": "L = A",
+            "fact": "L = A",
+            "defined": false,
+            "order": 42
+          },
+          {
+            "page": 7,
+            "title": "",
+            "text": "非逻辑举例状态表",
+            "fact": "非逻辑举例状态表",
+            "defined": false,
+            "order": 43
+          },
+          {
+            "page": 7,
+            "title": "",
+            "text": "3. 非运算",
+            "fact": "3. 非运算",
+            "defined": false,
+            "order": 44
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "strategy": "coverage",
+    "requested": 5,
+    "generated": 5,
+    "targets": [
+      "K5",
+      "K6",
+      "K7",
+      "K8",
+      "K9",
+      "K12",
+      "K13"
+    ],
+    "covered": [
+      "K5",
+      "K6",
+      "K7",
+      "K8",
+      "K9"
+    ],
+    "missing": [
+      "K12",
+      "K13"
+    ],
+    "questions": [
+      {
+        "point": "K5",
+        "concept": "第2页要点",
+        "stem": "补全第2页课件的原句：电路____。",
+        "answer": "状态表",
+        "source_page": 2,
+        "source_text": "电路状态表",
+        "order": 7,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K6",
+        "concept": "(1) 与逻辑",
+        "stem": "根据以下课件描述，写出对应的知识点：只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+        "answer": "(1) 与逻辑",
+        "source_page": 2,
+        "source_text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+        "order": 11,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K7",
+        "concept": "第3页要点",
+        "stem": "补全第3页课件的原句：逻辑____。",
+        "answer": "真值表",
+        "source_page": 3,
+        "source_text": "逻辑真值表",
+        "order": 13,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K8",
+        "concept": "与逻辑",
+        "stem": "根据以下课件描述，写出对应的知识点：L = A ·Ｂ= AB",
+        "answer": "与逻辑",
+        "source_page": 3,
+        "source_text": "与逻辑： L = A ·Ｂ= AB",
+        "order": 18,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K9",
+        "concept": "第4页要点",
+        "stem": "补全第4页课件的原句：电路____。",
+        "answer": "状态表",
+        "source_page": 4,
+        "source_text": "电路状态表",
+        "order": 21,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      }
+    ]
+  },
+  "baseline": {
+    "strategy": "order",
+    "requested": 5,
+    "generated": 5,
+    "targets": [
+      "K5",
+      "K6",
+      "K7",
+      "K8",
+      "K9",
+      "K12",
+      "K13"
+    ],
+    "covered": [
+      "K5",
+      "K6"
+    ],
+    "missing": [
+      "K7",
+      "K8",
+      "K9",
+      "K12",
+      "K13"
+    ],
+    "questions": [
+      {
+        "point": "K5",
+        "concept": "第2页要点",
+        "stem": "补全第2页课件的原句：电路____。",
+        "answer": "状态表",
+        "source_page": 2,
+        "source_text": "电路状态表",
+        "order": 7,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K5",
+        "concept": "第2页要点",
+        "stem": "补全第2页课件的原句：开关____。",
+        "answer": "S1",
+        "source_page": 2,
+        "source_text": "开关S1",
+        "order": 8,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K5",
+        "concept": "第2页要点",
+        "stem": "补全第2页课件的原句：１．____。",
+        "answer": "与运算",
+        "source_page": 2,
+        "source_text": "１．与运算",
+        "order": 10,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K6",
+        "concept": "(1) 与逻辑",
+        "stem": "根据以下课件描述，写出对应的知识点：只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+        "answer": "(1) 与逻辑",
+        "source_page": 2,
+        "source_text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+        "order": 11,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      },
+      {
+        "point": "K5",
+        "concept": "第2页要点",
+        "stem": "补全第2页课件的原句：与逻____。",
+        "answer": "辑举例",
+        "source_page": 2,
+        "source_text": "与逻辑举例",
+        "order": 12,
+        "review": {
+          "actually_tests_point": null,
+          "answer_correct": null,
+          "note": ""
+        }
+      }
+    ]
+  },
+  "quantity_comparisons": [
+    {
+      "count": 5,
+      "coverage": {
+        "strategy": "coverage",
+        "requested": 5,
+        "generated": 5,
+        "targets": [
+          "K5",
+          "K6",
+          "K7",
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "covered": [
+          "K5",
+          "K6",
+          "K7",
+          "K8",
+          "K9"
+        ],
+        "missing": [
+          "K12",
+          "K13"
+        ],
+        "questions": [
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：电路____。",
+            "answer": "状态表",
+            "source_page": 2,
+            "source_text": "电路状态表",
+            "order": 7,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K6",
+            "concept": "(1) 与逻辑",
+            "stem": "根据以下课件描述，写出对应的知识点：只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "answer": "(1) 与逻辑",
+            "source_page": 2,
+            "source_text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "order": 11,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K7",
+            "concept": "第3页要点",
+            "stem": "补全第3页课件的原句：逻辑____。",
+            "answer": "真值表",
+            "source_page": 3,
+            "source_text": "逻辑真值表",
+            "order": 13,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K8",
+            "concept": "与逻辑",
+            "stem": "根据以下课件描述，写出对应的知识点：L = A ·Ｂ= AB",
+            "answer": "与逻辑",
+            "source_page": 3,
+            "source_text": "与逻辑： L = A ·Ｂ= AB",
+            "order": 18,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K9",
+            "concept": "第4页要点",
+            "stem": "补全第4页课件的原句：电路____。",
+            "answer": "状态表",
+            "source_page": 4,
+            "source_text": "电路状态表",
+            "order": 21,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "strategy": "order",
+        "requested": 5,
+        "generated": 5,
+        "targets": [
+          "K5",
+          "K6",
+          "K7",
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "covered": [
+          "K5",
+          "K6"
+        ],
+        "missing": [
+          "K7",
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "questions": [
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：电路____。",
+            "answer": "状态表",
+            "source_page": 2,
+            "source_text": "电路状态表",
+            "order": 7,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：开关____。",
+            "answer": "S1",
+            "source_page": 2,
+            "source_text": "开关S1",
+            "order": 8,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：１．____。",
+            "answer": "与运算",
+            "source_page": 2,
+            "source_text": "１．与运算",
+            "order": 10,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K6",
+            "concept": "(1) 与逻辑",
+            "stem": "根据以下课件描述，写出对应的知识点：只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "answer": "(1) 与逻辑",
+            "source_page": 2,
+            "source_text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "order": 11,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：与逻____。",
+            "answer": "辑举例",
+            "source_page": 2,
+            "source_text": "与逻辑举例",
+            "order": 12,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "count": 7,
+      "coverage": {
+        "strategy": "coverage",
+        "requested": 7,
+        "generated": 7,
+        "targets": [
+          "K5",
+          "K6",
+          "K7",
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "covered": [
+          "K5",
+          "K6",
+          "K7",
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "missing": [],
+        "questions": [
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：电路____。",
+            "answer": "状态表",
+            "source_page": 2,
+            "source_text": "电路状态表",
+            "order": 7,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K6",
+            "concept": "(1) 与逻辑",
+            "stem": "根据以下课件描述，写出对应的知识点：只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "answer": "(1) 与逻辑",
+            "source_page": 2,
+            "source_text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "order": 11,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K7",
+            "concept": "第3页要点",
+            "stem": "补全第3页课件的原句：逻辑____。",
+            "answer": "真值表",
+            "source_page": 3,
+            "source_text": "逻辑真值表",
+            "order": 13,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K8",
+            "concept": "与逻辑",
+            "stem": "根据以下课件描述，写出对应的知识点：L = A ·Ｂ= AB",
+            "answer": "与逻辑",
+            "source_page": 3,
+            "source_text": "与逻辑： L = A ·Ｂ= AB",
+            "order": 18,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K9",
+            "concept": "第4页要点",
+            "stem": "补全第4页课件的原句：电路____。",
+            "answer": "状态表",
+            "source_page": 4,
+            "source_text": "电路状态表",
+            "order": 21,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K12",
+            "concept": "第6页要点",
+            "stem": "补全第6页课件的原句：非逻辑举____。",
+            "answer": "例状态表",
+            "source_page": 6,
+            "source_text": "非逻辑举例状态表",
+            "order": 35,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K13",
+            "concept": "第7页要点",
+            "stem": "补全第7页课件的原句：非逻辑____。",
+            "answer": "真值表",
+            "source_page": 7,
+            "source_text": "非逻辑真值表",
+            "order": 39,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "strategy": "order",
+        "requested": 7,
+        "generated": 7,
+        "targets": [
+          "K5",
+          "K6",
+          "K7",
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "covered": [
+          "K5",
+          "K6",
+          "K7"
+        ],
+        "missing": [
+          "K8",
+          "K9",
+          "K12",
+          "K13"
+        ],
+        "questions": [
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：电路____。",
+            "answer": "状态表",
+            "source_page": 2,
+            "source_text": "电路状态表",
+            "order": 7,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：开关____。",
+            "answer": "S1",
+            "source_page": 2,
+            "source_text": "开关S1",
+            "order": 8,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：１．____。",
+            "answer": "与运算",
+            "source_page": 2,
+            "source_text": "１．与运算",
+            "order": 10,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K6",
+            "concept": "(1) 与逻辑",
+            "stem": "根据以下课件描述，写出对应的知识点：只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "answer": "(1) 与逻辑",
+            "source_page": 2,
+            "source_text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+            "order": 11,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K5",
+            "concept": "第2页要点",
+            "stem": "补全第2页课件的原句：与逻____。",
+            "answer": "辑举例",
+            "source_page": 2,
+            "source_text": "与逻辑举例",
+            "order": 12,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K7",
+            "concept": "第3页要点",
+            "stem": "补全第3页课件的原句：逻辑____。",
+            "answer": "真值表",
+            "source_page": 3,
+            "source_text": "逻辑真值表",
+            "order": 13,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          },
+          {
+            "point": "K7",
+            "concept": "第3页要点",
+            "stem": "补全第3页课件的原句：与逻辑举____。",
+            "answer": "例状态表",
+            "source_page": 3,
+            "source_text": "与逻辑举例状态表",
+            "order": 14,
+            "review": {
+              "actually_tests_point": null,
+              "answer_correct": null,
+              "note": ""
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "fact_review": [
+    {
+      "id": "F1",
+      "present": true,
+      "evidence": "K6 / page2",
+      "issue": "名称含编号"
+    },
+    {
+      "id": "F2",
+      "present": true,
+      "evidence": "K8 / page3",
+      "issue": "与K6未合并"
+    },
+    {
+      "id": "F3",
+      "present": false,
+      "evidence": null,
+      "issue": "图形真值表未结构化"
+    },
+    {
+      "id": "F4",
+      "present": true,
+      "evidence": "K9 / page4",
+      "issue": "落入泛化页级要点"
+    },
+    {
+      "id": "F5",
+      "present": true,
+      "evidence": "K12 / page6",
+      "issue": "落入泛化页级要点"
+    },
+    {
+      "id": "F6",
+      "present": false,
+      "evidence": "K13 / page7",
+      "issue": "取反横线丢失，L = A语义错误，不可用于出题"
+    },
+    {
+      "id": "F7",
+      "present": false,
+      "evidence": null,
+      "issue": "图形真值表未结构化"
+    }
+  ],
+  "conclusion": {
+    "facts_preserved": "4/7（辅助原页审阅判断，待学生复核；不是正式准确率）",
+    "reference_concepts": 3,
+    "rule_candidate_groups": 7,
+    "issues": [
+      "普通文本框标题未识别",
+      "同义和带编号名称没有合并",
+      "图表标签混入出题素材",
+      "图形公式取反符号缺失"
+    ],
+    "coverage_warning": "covered仅表示规则题目关联到候选ID，不等于正确考查参照知识点；不能将此比例当作教学效果。",
+    "next": "编辑候选名称并合并；停用图表标签和损坏公式；保留页码、原文；由学生复核题干答案。"
+  }
+}

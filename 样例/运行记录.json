@@ -1,0 +1,379 @@
+[
+  {
+    "file": "电路基础.pptx",
+    "input_type": "自编文字课件",
+    "knowledge": {
+      "pages": 4,
+      "skipped": [
+        1
+      ],
+      "points": [
+        {
+          "id": "K1",
+          "name": "欧姆定律",
+          "evidence": [
+            {
+              "page": 2,
+              "title": "电流与电阻",
+              "text": "欧姆定律：理想线性电阻的端电压等于电流与电阻的乘积。",
+              "fact": "理想线性电阻的端电压等于电流与电阻的乘积。",
+              "defined": true,
+              "order": 1
+            },
+            {
+              "page": 2,
+              "title": "电流与电阻",
+              "text": "欧姆定律：电阻保持不变时，电流与端电压成正比。",
+              "fact": "电阻保持不变时，电流与端电压成正比。",
+              "defined": true,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "K2",
+          "name": "电阻串联",
+          "evidence": [
+            {
+              "page": 3,
+              "title": "串联电路",
+              "text": "电阻串联：流过各个元件的电流相同，各段电压之和等于总电压。",
+              "fact": "流过各个元件的电流相同，各段电压之和等于总电压。",
+              "defined": true,
+              "order": 3
+            }
+          ]
+        },
+        {
+          "id": "K3",
+          "name": "电阻并联",
+          "evidence": [
+            {
+              "page": 4,
+              "title": "并联电路",
+              "text": "电阻并联：各支路两端电压相同，各支路电流之和等于总电流。",
+              "fact": "各支路两端电压相同，各支路电流之和等于总电流。",
+              "defined": true,
+              "order": 4
+            }
+          ]
+        }
+      ]
+    },
+    "coverage": {
+      "strategy": "coverage",
+      "requested": 3,
+      "generated": 3,
+      "targets": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "covered": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "missing": [],
+      "questions": [
+        {
+          "point": "K1",
+          "concept": "欧姆定律",
+          "stem": "根据以下课件描述，写出对应的知识点：理想线性电阻的端电压等于电流与电阻的乘积。",
+          "answer": "欧姆定律",
+          "source_page": 2,
+          "source_text": "欧姆定律：理想线性电阻的端电压等于电流与电阻的乘积。",
+          "order": 1,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K2",
+          "concept": "电阻串联",
+          "stem": "根据以下课件描述，写出对应的知识点：流过各个元件的电流相同，各段电压之和等于总电压。",
+          "answer": "电阻串联",
+          "source_page": 3,
+          "source_text": "电阻串联：流过各个元件的电流相同，各段电压之和等于总电压。",
+          "order": 3,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K3",
+          "concept": "电阻并联",
+          "stem": "根据以下课件描述，写出对应的知识点：各支路两端电压相同，各支路电流之和等于总电流。",
+          "answer": "电阻并联",
+          "source_page": 4,
+          "source_text": "电阻并联：各支路两端电压相同，各支路电流之和等于总电流。",
+          "order": 4,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "baseline": {
+      "strategy": "order",
+      "requested": 3,
+      "generated": 3,
+      "targets": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "covered": [
+        "K1",
+        "K2"
+      ],
+      "missing": [
+        "K3"
+      ],
+      "questions": [
+        {
+          "point": "K1",
+          "concept": "欧姆定律",
+          "stem": "根据以下课件描述，写出对应的知识点：理想线性电阻的端电压等于电流与电阻的乘积。",
+          "answer": "欧姆定律",
+          "source_page": 2,
+          "source_text": "欧姆定律：理想线性电阻的端电压等于电流与电阻的乘积。",
+          "order": 1,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K1",
+          "concept": "欧姆定律",
+          "stem": "根据以下课件描述，写出对应的知识点：电阻保持不变时，电流与端电压成正比。",
+          "answer": "欧姆定律",
+          "source_page": 2,
+          "source_text": "欧姆定律：电阻保持不变时，电流与端电压成正比。",
+          "order": 2,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K2",
+          "concept": "电阻串联",
+          "stem": "根据以下课件描述，写出对应的知识点：流过各个元件的电流相同，各段电压之和等于总电压。",
+          "answer": "电阻串联",
+          "source_page": 3,
+          "source_text": "电阻串联：流过各个元件的电流相同，各段电压之和等于总电压。",
+          "order": 3,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "数字电路.pptx",
+    "input_type": "自编文字课件",
+    "knowledge": {
+      "pages": 4,
+      "skipped": [
+        1
+      ],
+      "points": [
+        {
+          "id": "K1",
+          "name": "与门",
+          "evidence": [
+            {
+              "page": 2,
+              "title": "组合逻辑",
+              "text": "与门：仅当全部输入均为高电平时，输出才为高电平。",
+              "fact": "仅当全部输入均为高电平时，输出才为高电平。",
+              "defined": true,
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "K2",
+          "name": "建立时间",
+          "evidence": [
+            {
+              "page": 3,
+              "title": "时序约束",
+              "text": "建立时间：有效时钟沿之前数据须保持稳定的最短时间。",
+              "fact": "有效时钟沿之前数据须保持稳定的最短时间。",
+              "defined": true,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "K3",
+          "name": "触发沿",
+          "evidence": [
+            {
+              "page": 4,
+              "title": "触发器",
+              "text": "触发沿：时钟信号发生指定跳变的时刻。",
+              "fact": "时钟信号发生指定跳变的时刻。",
+              "defined": true,
+              "order": 3
+            }
+          ]
+        },
+        {
+          "id": "K4",
+          "name": "保持时间",
+          "evidence": [
+            {
+              "page": 4,
+              "title": "触发器",
+              "text": "保持时间：有效时钟沿之后数据须保持稳定的最短时间。",
+              "fact": "有效时钟沿之后数据须保持稳定的最短时间。",
+              "defined": true,
+              "order": 4
+            }
+          ]
+        }
+      ]
+    },
+    "coverage": {
+      "strategy": "coverage",
+      "requested": 3,
+      "generated": 3,
+      "targets": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "covered": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "missing": [
+        "K4"
+      ],
+      "questions": [
+        {
+          "point": "K1",
+          "concept": "与门",
+          "stem": "根据以下课件描述，写出对应的知识点：仅当全部输入均为高电平时，输出才为高电平。",
+          "answer": "与门",
+          "source_page": 2,
+          "source_text": "与门：仅当全部输入均为高电平时，输出才为高电平。",
+          "order": 1,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K2",
+          "concept": "建立时间",
+          "stem": "根据以下课件描述，写出对应的知识点：有效时钟沿之前数据须保持稳定的最短时间。",
+          "answer": "建立时间",
+          "source_page": 3,
+          "source_text": "建立时间：有效时钟沿之前数据须保持稳定的最短时间。",
+          "order": 2,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K3",
+          "concept": "触发沿",
+          "stem": "根据以下课件描述，写出对应的知识点：时钟信号发生指定跳变的时刻。",
+          "answer": "触发沿",
+          "source_page": 4,
+          "source_text": "触发沿：时钟信号发生指定跳变的时刻。",
+          "order": 3,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "baseline": {
+      "strategy": "order",
+      "requested": 3,
+      "generated": 3,
+      "targets": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "covered": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "missing": [
+        "K4"
+      ],
+      "questions": [
+        {
+          "point": "K1",
+          "concept": "与门",
+          "stem": "根据以下课件描述，写出对应的知识点：仅当全部输入均为高电平时，输出才为高电平。",
+          "answer": "与门",
+          "source_page": 2,
+          "source_text": "与门：仅当全部输入均为高电平时，输出才为高电平。",
+          "order": 1,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K2",
+          "concept": "建立时间",
+          "stem": "根据以下课件描述，写出对应的知识点：有效时钟沿之前数据须保持稳定的最短时间。",
+          "answer": "建立时间",
+          "source_page": 3,
+          "source_text": "建立时间：有效时钟沿之前数据须保持稳定的最短时间。",
+          "order": 2,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        },
+        {
+          "point": "K3",
+          "concept": "触发沿",
+          "stem": "根据以下课件描述，写出对应的知识点：时钟信号发生指定跳变的时刻。",
+          "answer": "触发沿",
+          "source_page": 4,
+          "source_text": "触发沿：时钟信号发生指定跳变的时刻。",
+          "order": 3,
+          "review": {
+            "actually_tests_point": null,
+            "answer_correct": null,
+            "note": ""
+          }
+        }
+      ]
+    }
+  }
+]

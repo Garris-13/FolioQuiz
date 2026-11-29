@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-22",
+  "file": "基本逻辑运算.pptx",
+  "pages": [2, 3, 4, 6, 7],
+  "annotator": "Codex辅助审阅原始页面；不是学生或导师人工金标准",
+  "procedure": "先检查PowerPoint导出的原页与原始文本，保存本参照，再运行现有engine。仅用于发现规则缺陷，不作为论文正式准确率。",
+  "concepts": [
+    {"name": "与运算", "aliases": ["与逻辑"], "pages": [2, 3]},
+    {"name": "或运算", "aliases": ["或逻辑"], "pages": [4]},
+    {"name": "非运算", "aliases": ["非逻辑"], "pages": [6, 7]}
+  ],
+  "facts": [
+    {"id": "F1", "page": 2, "concept": "与运算", "summary": "与运算需要全部输入条件满足", "medium": "正文文本"},
+    {"id": "F2", "page": 3, "concept": "与运算", "summary": "与运算表达式为L=A·B", "medium": "文本公式"},
+    {"id": "F3", "page": 3, "concept": "与运算", "summary": "二输入与门只有11输出1，其余输出0", "medium": "嵌入对象或图形中的真值表"},
+    {"id": "F4", "page": 4, "concept": "或运算", "summary": "或运算任一输入条件满足即可", "medium": "正文文本"},
+    {"id": "F5", "page": 6, "concept": "非运算", "summary": "非运算输出与输入状态相反", "medium": "正文文本"},
+    {"id": "F6", "page": 7, "concept": "非运算", "summary": "非运算表达式L等于A取反", "medium": "嵌入对象或图形中的公式"},
+    {"id": "F7", "page": 7, "concept": "非运算", "summary": "非运算输入0输出1，输入1输出0", "medium": "嵌入对象或图形中的真值表"}
+  ],
+  "excluded": "示例电路、逻辑符号图不单独计作知识点；不将标题本身计作有效事实。",
+  "review_state": "待学生复核"
+}

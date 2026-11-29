@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课件研习 · 知识点与习题工作台</title><link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/style.css"><script type="module" src="/assets/app.js"></script></head>
+
+<body class="signed-out">
+<svg class="icon-definitions" aria-hidden="true" focusable="false"><defs>
+  <symbol id="mark-account" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z M9 12l2 2 4-4"/></symbol>
+  <symbol id="mark-admin" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21v-1a6 6 0 0 1 10-4.5 M17 13v8 M13 17h8"/></symbol>
+  <symbol id="mark-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7 M5 10v10h14V10 M10 20v-6h4v6"/></symbol>
+  <symbol id="mark-library" viewBox="0 0 24 24"><path d="M3 5h5v15H3z M10 5h4v15h-4z M15 6l4-1 3 14-4 1z M4 9h3 M11 16h2"/></symbol>
+  <symbol id="mark-studio" viewBox="0 0 24 24"><path d="M13 4H4v17h14v-8 M7 9h4 M7 16h2 M11 15l1-4 7-7 3 3-7 7z M17 6l3 3"/></symbol>
+  <symbol id="mark-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7 M3 5v5h5 M12 7v6l4 2"/></symbol>
+  <symbol id="mark-settings" viewBox="0 0 24 24"><path d="M3 6h4m5 0h9 M3 12h10m5 0h3 M3 18h3m5 0h10 M7 4h5v4H7z M13 10h5v4h-5z M6 16h5v4H6z"/></symbol>
+  <symbol id="mark-guide" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+</defs></svg>
+
+<header><a class="brand" href="#home" data-view="home" aria-label="课件研习主页面"><img class="brand-logo" src="/assets/logo.png" width="42" height="42" alt=""><span>课件研习<small>知识点与习题工作台</small></span></a><nav class="app-nav" aria-label="工作台导航"><button data-view="home"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-home"></use></svg>主页面</button><button data-view="library"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-library"></use></svg>课件库管理</button><button data-view="studio"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-studio"></use></svg>出题模块</button><button data-view="history"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-history"></use></svg>练习历史</button><button data-view="settings"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-settings"></use></svg>模型设置</button><button data-view="account"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-account"></use></svg>账号安全</button><button data-view="admin" id="nav-admin" hidden><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-admin"></use></svg>用户管理</button></nav><div class="identity"><button type="button" class="identity-avatar" id="open-avatar" data-view="account" title="账号安全 · 更换头像" aria-label="打开账号安全并管理头像"><img id="identity-avatar" alt="" hidden><span id="identity-initial" aria-hidden="true"></span></button><strong id="identity-name"></strong><small id="identity-role"></small><button type="button" id="logout">退出登录</button></div></header>
+
+<main>
+
+<section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+  <aside class="auth-cover" aria-label="系统工作流程">
+    <div class="cover-brand"><img src="/assets/logo.png" alt="" width="40" height="40">课件研习</div>
+    <div class="paper-scene" aria-hidden="true">
+      <div class="sheet sheet-source"><b>课程讲义</b><i></i><i></i><i></i><i></i></div>
+      <div class="sheet sheet-concept"><b>知识卡</b><i></i><i></i><i></i></div>
+      <div class="sheet sheet-question"><b>练习题</b><i></i><i></i></div>
+    </div>
+    <h2>从一份课件，<br>到一套练习。</h2>
+  </aside><div class="auth-card">
+<img class="auth-logo" src="/assets/logo.png" width="64" height="64" alt="">
+<h1 id="auth-title">登录课件研习</h1><p class="muted">登录后使用你自己的课件库、练习历史和模型密钥。各账号的数据和 API Key 相互隔离。</p>
+<div class="auth-tabs" role="tablist" aria-label="账号操作"><button type="button" role="tab" data-auth="login" aria-selected="true">登录</button><button type="button" role="tab" data-auth="register" aria-selected="false">注册</button><button type="button" role="tab" data-auth="recover" aria-selected="false">找回密码</button></div>
+<div id="auth-notice" class="notice" role="status" aria-live="polite" hidden></div>
+<form id="login-form" data-panel="login" method="post" action="/"><label>用户名<input name="username" autocomplete="username" required maxlength="32"></label><label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label><button class="primary" type="submit">登录</button></form>
+<form id="register-form" data-panel="register" method="post" action="/" hidden><p id="register-capacity" class="small"></p><label>用户名<input name="username" autocomplete="username" required minlength="2" maxlength="32"></label><label>密码<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><label>确认密码<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><p class="small muted">用户名2至32位，可用中文、字母、数字、下划线、连字符和点。密码至少8位，包含大写字母、小写字母、数字、符号中的两类，且不能包含用户名。</p><button class="primary" type="submit">注册并登录</button></form>
+<form id="recover-form" data-panel="recover" method="post" action="/" hidden><p class="small muted">用注册时保存的恢复码重设密码，已保存的 API Key 仍可使用。没有恢复码时请联系管理员重置；管理员重置后需要重新填写 API Key。</p><label>用户名<input name="username" autocomplete="username" required maxlength="32"></label><label>恢复码<input name="code" autocomplete="off" required maxlength="40" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label><label>新密码<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><label>确认新密码<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><button class="primary" type="submit">重设密码并登录</button></form>
+<form id="force-password-form" method="post" action="/" hidden><h2>请先设置新密码</h2><p class="small muted">管理员已重置你的密码。设置新密码后才能继续使用；原先保存的 API Key 已清除，需要重新填写。完成后会显示新的恢复码。</p><label>管理员提供的临时密码<input name="current" type="password" autocomplete="current-password" required maxlength="128"></label><label>新密码<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><label>确认新密码<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><div class="export-actions"><button class="primary" type="submit">保存新密码</button><button type="button" data-auth-logout>退出登录</button></div></form>
+<section id="recovery-reveal" hidden><h2>请保存恢复码</h2><p class="small">忘记密码时，凭用户名和恢复码重设密码。恢复码只显示这一次，系统只保存它的校验值。</p><code id="recovery-code" class="recovery-code"></code><div class="export-actions"><button type="button" id="copy-recovery">复制恢复码</button><button type="button" id="recovery-done" class="primary">我已妥善保存，进入系统</button></div></section>
+</div></section>
+
+<div class="page-heading"><h1><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-library"></use></svg><span id="view-title">课件库</span></h1><p id="view-description">导入 PPTX 或 PDF，或打开已保存的课件继续整理。</p></div><div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+<fieldset id="controls">
+
+<section id="view-home" hidden>
+<section class="orbit" aria-label="课件研习功能导航"><div class="orbit-track" aria-hidden="true"></div><button type="button" class="satellite north" data-view="library"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-library"></use></svg><strong>课件库管理</strong><small>导入与整理</small></button><button type="button" class="satellite east" data-view="studio"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-studio"></use></svg><strong>出题模块</strong><small>生成与核对</small></button><button type="button" class="satellite south" data-view="history"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-history"></use></svg><strong>练习历史</strong><small>保存与恢复</small></button><button type="button" class="satellite west" data-view="settings"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-settings"></use></svg><strong>模型设置</strong><small>服务与额度</small></button><button type="button" class="hub" data-view="guide"><strong>课件研习</strong><small>系统指南 ↗</small></button></section>
+  <section class="panel home-resume"><div><h2>当前课件</h2><p id="home-file">尚未打开课件</p></div><button type="button" id="home-next" data-view="library" class="primary">打开课件库</button></section>
+</section><article id="view-guide" class="guide" hidden><button type="button" data-view="home">← 返回首页</button><section class="guide-intro"><h2>从一份课件到一套练习</h2><p>课件研习在本机保存课程资料，把原文整理成可追溯的知识卡。第一次使用可以从课件库打开“电路基础”样例，勾选三个考点，生成三道题，再检查每题引用的来源页。</p></section><section class="guide-card"><h2><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-library"></use></svg>课件库管理</h2><p>上传 PPTX 或文字型 PDF，按页阅读原文，通过关键词或章节筛选知识点。需要保留同一课件的修订时，上传前选择已有课件作为新版本。</p><p>展开知识卡，对照来源修改名称、核心表述、适用条件和出题依据，在同一表单中选好核对状态后保存；点“原文第N页”可在右侧定位依据。“停用碎片依据”可批量停用标题、表格单元格等碎片和重复原文。最后点击“保存整理到课件库”。对于图表、扫描页或公式，请对照原文件核实。</p><button type="button" data-view="library">进入课件库管理 →</button></section><section class="guide-card"><h2><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-studio"></use></svg>出题模块</h2><p>从课件库选“用本页知识点出题”，或在出题模块跨页勾选考点。设置题量、题型和提示量，再选择本地规则或已配置的模型。</p><p>生成后查看每道题的答案、解析和原文。覆盖数表示有关联题目的考点数。可先修补遗漏，再编辑题目、记录核对结果，最后导出练习版或解析版 Word。</p><button type="button" data-view="studio">进入出题模块 →</button></section><section class="guide-card"><h2><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-history"></use></svg>练习历史</h2><p>生成后点击“保存到历史”，记录当前题目、配置和核对情况。需要下次继续时，打开练习历史，找到对应课件和保存时间，点击“恢复”。</p><p>恢复后可以继续编辑、导出或保存新的记录。修改出题范围、切换课件或刷新前，先保存需要保留的结果。仅保存知识卡不会创建练习历史。</p><button type="button" data-view="history">进入练习历史 →</button></section><section class="guide-card"><h2><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-settings"></use></svg>模型设置</h2><p>选择服务商并填写账户可用的模型 ID 和 API Key。设置单次输出上限和每日调用次数后保存，即可在出题服务中选择该模型。</p><p>本地规则可直接使用。调用云端模型时会发送选中的课件证据，并可能产生费用。每个账号只能使用自己保存的密钥；密钥需要你的登录密码才能解开。遇到模型调用失败时，可先检查模型 ID、密钥和额度。</p><button type="button" data-view="settings">进入模型设置 →</button></section></article><div id="view-library" hidden><ol class="flow-guide library-flow" aria-label="课件库使用流程"><li><b>导入课件</b><span>上传 PPTX 或文字型 PDF，永久保存在本机</span></li><li><b>对照原文</b><span>按页阅读、全文搜索，核实提取结果</span></li><li><b>整理知识卡</b><span>修改名称与核心内容，合并、删除或停用</span></li><li><b>保存并出题</b><span>保存整理结果，或直接用本页知识点出题</span></li></ol>
+<section class="import-panel"><div class="upload"><h2>导入课件</h2><label class="drop-zone" for="file"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="#mark-library"></use></svg><strong id="file-name">点击选择或拖入课件文件</strong><span>支持 PPTX 和文字型 PDF，最大 20 MB；扫描件请先做 OCR</span><input id="file" type="file" accept=".pptx,.pdf"></label><label class="import-mode">保存为<select id="import-course"><option value="">作为独立课件</option></select></label><p class="small muted">选择已有课件即作为它的新版本，旧版本保留。文件保存在本机，只有调用模型时才发送所选片段。</p>
+
+<button id="upload" class="primary" type="button">上传并入库</button></div><div class="demo"><div class="deck-art" aria-hidden="true"><i></i><i></i><b>PPTX</b></div><span>没有课件？先用演示样例</span><small>自编样例，仅供体验，不写入课件库</small><button data-demo="circuit" type="button">电路基础</button><button data-demo="digital" type="button">数字电路</button></div></section>
+
+<section class="panel library-panel"><div class="panel-heading"><div><h2>本地课件库</h2><p id="library-count" class="small muted"></p></div><button id="refresh-library" type="button">刷新课件库</button></div>
+
+<label class="library-search">搜索课件或知识点<input id="library-query" type="search" maxlength="200" placeholder="文件名、知识点、核心内容或章节，回车搜索"></label>
+
+<div id="library-list" class="library-cards"></div>
+
+<p class="small muted">同一文件重复上传会直接打开已存版本；同名但内容不同的文件另存为新课件，不会覆盖旧文件。</p></section>
+
+<section id="library-editor" hidden><div class="library-head"><button id="back-library" type="button" class="back-link">← 课件列表</button><div class="course-text"><p class="course-kicker">正在整理 <span id="library-save-state" class="badge" hidden></span></p><h2 id="editing-file"></h2><p id="library-version"></p></div><div class="library-head-actions"><span id="library-tools" hidden><a id="download-original" class="button-link">下载原课件</a><button id="save-library" type="button" class="primary">保存整理到课件库</button></span><button data-view="studio" type="button">用这份课件出题 →</button></div></div>
+<div id="library-stats" class="library-stats"></div><div id="library-warnings" class="library-warnings"></div>
+<div class="library-edit-grid"><div id="library-points"></div><div class="library-side"><section class="reader panel"><h2>查阅课件原文</h2><div class="filter-bar"><label>搜索全文<input id="source-query" type="search" placeholder="输入关键词查找所在页"></label><label>跳转页码<select id="source-page"></select></label></div><div class="pager"><span id="source-total"></span><button id="source-prev">上一页</button><button id="source-next">下一页</button></div><div id="library-blocks"></div><button id="use-page" class="primary">用本页知识点出题</button></section>
+
+<section class="panel organize-panel"><h2>整理助手</h2><p class="small muted">辅助检查和改进知识卡；所有建议都要你确认后才会采用。核心内容用于知识卡复习，规则出题仍使用启用的原文依据；未确认不代表正确。</p><div class="assist-block" id="reparse-block" hidden><div><h3>重新解析并比较</h3><p class="small muted">用当前解析规则重新读取原文件，与现有整理逐条比较；只展示差异，不会覆盖你的修改。</p></div><button id="reparse-library" type="button">重新解析并比较</button></div><div id="reparse-preview"></div>
+<div class="assist-block"><div><h3>模型整理知识卡</h3><p class="small muted">按左侧勾选知识点启用的原文生成整理建议；最多 20 个知识点、32000 字符，建议不会自动覆盖。</p></div><div class="assist-controls"><label>整理服务<select id="card-provider"></select></label><button id="model-cards" type="button">生成知识卡整理建议</button><button type="button" class="text-button" data-view="settings">管理模型服务商 →</button></div></div><div id="model-card-proposals"></div></section></div></div></section></div><div id="view-studio" hidden><section id="welcome" class="welcome studio-welcome">
+<div class="welcome-art" aria-hidden="true"><i></i><i></i><b>题</b></div>
+<h2>先打开一份课件</h2><p>出题模块从课件中挑选知识点，按四步生成可追溯原文的练习题。</p>
+<ol class="welcome-steps"><li><b>选择考点</b><span>勾选本次要考查的知识点</span></li><li><b>设置练习</b><span>题量、题型、提示量与生成方式</span></li><li><b>对比补题</b><span>比较两种策略的覆盖，补齐遗漏</span></li><li><b>核对导出</b><span>逐题核对，导出 Word 或保存历史</span></li></ol>
+<div class="welcome-actions"><button type="button" data-view="library" class="primary">前往课件库</button><button type="button" data-demo="circuit">试用“电路基础”样例</button></div></section><section id="workspace" hidden>
+
+<div class="studio-course"><svg class="module-icon course-glyph" aria-hidden="true"><use href="#mark-library"></use></svg><div class="course-text"><p class="course-kicker">当前课件 <span id="sample-label" class="badge"></span></p><h2 id="filename"></h2><p id="filemeta"></p></div><button type="button" data-view="library">更换课件</button></div>
+
+<ol class="studio-steps" aria-label="出题流程">
+<li><button type="button" data-step="1" data-target="studio-points"><b>1</b><span>选择考点<small id="step-scope">尚未勾选</small></span></button></li>
+<li><button type="button" data-step="2" data-target="practice-settings"><b>2</b><span>设置练习<small>题量、题型与生成方式</small></span></button></li>
+<li><button type="button" data-step="3" data-target="comparison"><b>3</b><span>对比补题<small>查看覆盖，补齐遗漏</small></span></button></li>
+<li><button type="button" data-step="4" data-target="question-area"><b>4</b><span>核对导出<small>修改题目，保存导出</small></span></button></li>
+</ol>
+
+<div class="work-grid"><div id="studio-points"><aside class="knowledge panel"><div class="panel-heading"><h2>知识点范围</h2><span id="selected" class="badge"></span></div><p class="range-help">勾选知识点后可合并、删除或交给模型整理；翻页和搜索会保留已勾选项。</p>
+<div class="filter-bar"><label>搜索知识点<input id="point-query" type="search" placeholder="输入概念或原文关键词"></label><label>来源页<select id="point-page"></select></label><label>章节<select id="chapter-filter"></select></label></div>
+<div class="range-actions"><button type="button" id="all">勾选筛选结果</button><button type="button" id="none">清空全部选择</button></div>
+<div class="edit-actions"><span>对勾选的知识点：</span><button id="merge" type="button">合并</button><button id="tidy-evidence" type="button" title="停用标题、表格单元格、断句等碎片依据，以及与前文重复的依据；原文保留，可撤销">停用碎片依据</button><button id="delete-points" type="button">删除</button><button id="undo" type="button">撤销上次编辑</button></div>
+<div class="pager"><span id="point-total"></span><button id="point-prev" aria-label="上一组知识点">上一组</button><button id="point-next" aria-label="下一组知识点">下一组</button></div><div id="points"></div></aside></div>
+
+<section class="practice"><div class="settings panel" id="practice-settings"><div class="step-heading"><span class="step-no">2</span><div><h2>设置练习</h2><p>决定出多少题、出什么样的题，以及由谁来出。</p></div></div>
+<div class="setting-row"><div class="setting-name"><label for="count">题量</label><small>1–100 道，两种策略题量相同</small></div><div class="count-line"><button type="button" class="count-step" data-delta="-1" aria-label="减少一道">−</button><input id="count" type="number" min="1" max="100" step="1" value="3"><button type="button" class="count-step" data-delta="1" aria-label="增加一道">+</button><span>道</span></div></div>
+<div class="setting-row"><div class="setting-name"><span id="type-name">题型</span><small>自动选择会按原文句式决定</small></div><div class="choice-group" data-choices="question-type" role="group" aria-labelledby="type-name"></div><select id="question-type" hidden><option value="auto" data-note="按原文句式决定">自动选择</option><option value="cloze" data-note="挖去关键词作答">原句填空</option><option value="short_answer" data-note="写出知识点要点">要点简答</option></select></div>
+<div class="setting-row"><div class="setting-name"><span id="difficulty-name">提示量</span><small>规则预设，尚未经学习者难度标定</small></div><div class="choice-group" data-choices="difficulty" role="group" aria-labelledby="difficulty-name"></div><select id="difficulty" hidden><option value="standard">标准 · 不附提示</option><option value="guided">基础 · 附答案线索</option></select></div>
+<div class="setting-row"><div class="setting-name"><span id="provider-name">生成方式</span><small id="provider-hint"></small></div><div class="provider-field"><div class="choice-group" data-choices="model-provider" role="group" aria-labelledby="provider-name"></div><select id="model-provider" hidden><option value="" data-note="不调用 API，免费">本地规则</option></select><div class="model-extra"><label id="model-choice-label" hidden>生成模型<select id="model-choice"></select></label><label id="effort-label" hidden>推理强度<select id="model-effort"></select></label></div><button type="button" class="text-button" data-view="settings">管理模型服务商 →</button></div></div>
+<div class="generate-bar"><p id="exercise-scope"></p><button class="primary" id="generate" type="button">生成并对比</button></div></div>
+
+<div id="result-empty" class="panel empty result-preview"><div class="step-heading"><span class="step-no">3</span><div><h2>生成后，可以在这里继续完成</h2><p>修改知识点、题量或配置后，需要重新生成结果。</p></div></div>
+<ul class="feature-list"><li><b>覆盖对比</b><span>“优先覆盖”先为每个考点分配题目，“课件顺序”按原文出现顺序选题，直观比较各自覆盖了多少考点。</span></li><li><b>覆盖补题</b><span>题量不变，替换重复覆盖的题目，补上遗漏的考点；没有可靠依据时如实保留遗漏。</span></li><li><b>逐题核对</b><span>查看答案、解析与课件原文，修改题目并记录“是否考查该知识点”“答案是否正确”。</span></li><li><b>保存导出</b><span>保存到练习历史，导出练习版或解析版 Word，以及完整 JSON 记录。</span></li></ul></div>
+
+<section id="results" hidden><div class="panel result-bar"><div class="result-title"><h2>练习已生成</h2><p id="quantity" class="small"></p></div><div class="export-actions"><button type="button" id="save-history" class="primary">保存到历史</button><button type="button" id="export-practice">导出练习 Word</button><button type="button" id="export-answers">导出解析 Word</button><button id="export" type="button">导出 JSON</button><a id="model-audit" hidden target="_blank" rel="noopener">查看模型调用记录</a></div><p class="small muted result-note">Word 导出当前标签页的策略。修改范围、切换课件或刷新页面前，请先保存到历史。</p></div>
+
+<div class="comparison panel" id="comparison"><div class="step-heading"><span class="step-no">3</span><div><h2>覆盖对比与补题</h2><p>覆盖数指至少关联一道题的考点数，题量相同时越高越好。</p></div></div>
+<div class="metrics"><article><div class="metric-head"><span id="primary-strategy-label">优先覆盖</span><em id="planned-flag" hidden>覆盖更多</em></div><strong id="planned"></strong><progress id="planned-bar" max="1" value="0" aria-labelledby="primary-strategy-label"></progress><p id="planned-missing"></p></article><article><div class="metric-head"><span id="baseline-name">课件顺序</span><em id="baseline-flag" hidden>覆盖更多</em></div><strong id="baseline"></strong><progress id="baseline-bar" max="1" value="0" aria-labelledby="baseline-name"></progress><p id="baseline-missing"></p></article></div>
+<p class="small muted">以上为题目关联覆盖；题意、答案和实际考查效果需人工核对。</p>
+<div class="repair-panel"><div><h3>覆盖补题</h3><p class="small muted">以当前标签页的策略为起点，保持题量上限，替换重复覆盖题；没有可靠依据时保留遗漏。</p></div><button type="button" id="repair">修补当前策略的遗漏</button><div id="repair-report" hidden></div></div></div>
+
+<div class="question-area panel" id="question-area"><div class="step-heading"><span class="step-no">4</span><div><h2>核对题目</h2><p>切换标签查看不同策略的题目；展开“编辑与核对”可修改题目并记录核对结论。</p></div></div><div class="tabs" role="tablist" aria-label="出题策略"><button type="button" role="tab" aria-selected="true" id="coverage-tab" aria-controls="questions" data-strategy="coverage">优先覆盖的题目</button><button type="button" role="tab" aria-selected="false" id="baseline-tab" aria-controls="questions" data-strategy="baseline">课件顺序的题目</button><button type="button" role="tab" aria-selected="false" id="repaired-tab" aria-controls="questions" data-strategy="repaired" hidden>补题后的题目</button></div><div id="questions" role="tabpanel" aria-labelledby="coverage-tab"></div></div></section>
+
+</section></div></section>
+
+</div><div id="view-history" hidden><section class="panel history-panel"><div class="panel-heading"><h2>本地历史记录</h2><button type="button" id="refresh-history">刷新列表</button></div><p class="small muted">显示最近100次保存。保存包含知识点、出题配置和核对记录；恢复后可继续编辑。</p><label class="history-search">查找练习记录<input id="history-query" type="search" placeholder="输入任务名称或日期"></label><p id="history-matches" class="small muted" role="status"></p><div id="history-list">点击刷新列表查看已保存任务。</div></section></div><div id="view-settings" hidden><section aria-labelledby="provider-title"><h2 id="provider-title">模型服务商</h2><p class="small muted">按公司管理你自己的 API Key。启用后可在出题和知识卡整理时选择该服务商。密钥用只有你的密码能解开的账号密钥加密，并叠加 Windows 账户保护；其他账号看不到、也无法调用你的密钥，页面不会回显已保存的密钥。</p><div id="provider-cards"></div></section>
+
+
+
+</div><div id="view-account" hidden><section class="panel account-summary"><div class="panel-heading"><h2>账号信息</h2><button type="button" data-auth-logout>退出登录</button></div>
+<div class="avatar-editor">
+  <div class="avatar-preview"><img id="account-avatar" alt="当前头像" hidden><span id="account-initial" aria-hidden="true"></span></div>
+  <div class="avatar-controls">
+    <h3>个人头像</h3>
+    <p class="small muted">支持 JPG、PNG、WebP、GIF，最大 2 MB。上传后会居中裁成正方形，压缩为 256×256 PNG，并去掉拍摄信息。</p>
+    <label class="avatar-file">选择图片<input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"></label>
+    <div class="export-actions">
+      <button type="button" id="avatar-upload" class="primary">上传并处理</button>
+      <button type="button" id="avatar-remove">移除头像</button>
+    </div>
+    <p id="avatar-hint" class="small muted"></p>
+  </div>
+</div>
+<dl id="account-info"></dl></section>
+<div class="account-grid">
+<form class="panel" id="password-form" method="post" action="/"><h2>修改密码</h2><label>当前密码<input name="current" type="password" autocomplete="current-password" required maxlength="128"></label><label>新密码<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><label>确认新密码<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><p class="small muted">修改后，其他浏览器中的登录会退出；已保存的 API Key 继续可用。</p><button class="primary" type="submit">修改密码</button></form>
+<form class="panel" id="recovery-form" method="post" action="/"><h2>恢复码</h2><p id="recovery-status" class="small"></p><label>当前密码<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label><button type="submit">生成新的恢复码</button><p class="small muted">生成后旧恢复码立即失效。</p><code id="recovery-output" class="recovery-code" hidden></code></form>
+<section class="panel"><div class="panel-heading"><h2>登录会话</h2><button type="button" id="revoke-sessions">退出其他会话</button></div><p class="small muted">闲置2小时或登录满12小时自动退出；服务重启后需重新登录。</p><div id="session-list"></div></section>
+<section class="panel"><h2>最近安全记录</h2><p class="small muted">如发现不是你本人的登录或失败记录，请立即修改密码。</p><div id="event-list"></div></section>
+<form class="panel danger-zone" id="delete-account-form" method="post" action="/"><h2>注销账号</h2><p class="small">永久删除此账号及其头像、课件库、练习历史、模型调用记录和已保存的 API Key，无法恢复。管理员注销后，管理员身份移交给最早注册的其他账号。</p><label>输入你的用户名确认<input name="username" autocomplete="off" required maxlength="32"></label><label>当前密码<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label><button type="submit" class="danger">永久注销账号</button></form>
+</div></div><div id="view-admin" hidden><form class="panel" id="registration-form" method="post" action="/"><h2>注册设置</h2><p id="registration-usage" class="small"></p><div class="registration-fields"><label>注册人数上限<input name="limit" type="number" min="1" step="1" required></label><label class="inline-check"><input name="open" type="checkbox">开放新用户注册</label></div><p class="small muted">上限包含已停用的账号，不能低于现有账号数。</p><button class="primary" type="submit">保存注册设置</button></form>
+<section class="panel"><h2>本机账号</h2><p class="small muted">管理员看不到其他账号的 API Key。重置密码会生成临时密码，并清除该账号保存的 API Key，因为没有原密码无法解密。</p><div id="admin-result" class="notice" role="status" hidden></div><div id="user-list"></div></section></div></fieldset>
+
+<footer><span>面向课件PPT的知识点提取与习题智能生成系统</span><span>已保存任务可从本地历史恢复；未保存的修改请及时保存或导出。</span></footer>
+
+</main></body></html>

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+data/
+.secrets/
+.env*
+
+# 本地环境和临时凭据
+.venv/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pem
+*.key
+# 公开教学材料仅供本地解析，保留来源记录
+/真实课件/*.pptx

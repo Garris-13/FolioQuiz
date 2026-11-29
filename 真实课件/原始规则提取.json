@@ -1,0 +1,652 @@
+{
+  "pages": 11,
+  "skipped": [],
+  "points": [
+    {
+      "id": "K1",
+      "name": "第1页要点",
+      "evidence": [
+        {
+          "page": 1,
+          "title": "",
+          "text": "1.5 二值逻辑变量与基本逻辑运算",
+          "fact": "1.5 二值逻辑变量与基本逻辑运算",
+          "defined": false,
+          "order": 1
+        },
+        {
+          "page": 1,
+          "title": "",
+          "text": "逻辑运算使用的数学工具是逻辑代数。",
+          "fact": "逻辑运算使用的数学工具是逻辑代数。",
+          "defined": false,
+          "order": 3
+        },
+        {
+          "page": 1,
+          "title": "",
+          "text": "在逻辑代数中，有与、或、非三种基本的逻辑运算。",
+          "fact": "在逻辑代数中，有与、或、非三种基本的逻辑运算。",
+          "defined": false,
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "name": "*逻辑运算",
+      "evidence": [
+        {
+          "page": 1,
+          "title": "",
+          "text": "*逻辑运算: 当0和1表示逻辑状态时，两个二进制数码按照某种特定的因果关系进行的运算。",
+          "fact": "当0和1表示逻辑状态时，两个二进制数码按照某种特定的因果关系进行的运算。",
+          "defined": true,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "name": "逻辑运算的描述方式",
+      "evidence": [
+        {
+          "page": 1,
+          "title": "",
+          "text": "逻辑运算的描述方式:逻辑代数表达式、真值表、逻辑图、卡诺图、波形图和硬件描述语言（HDL) 等。",
+          "fact": "逻辑代数表达式、真值表、逻辑图、卡诺图、波形图和硬件描述语言（HDL) 等。",
+          "defined": true,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "name": "* 逻辑代数与普通代数",
+      "evidence": [
+        {
+          "page": 1,
+          "title": "",
+          "text": "* 逻辑代数与普通代数:与普通代数不同,逻辑代数中的变量只有0和1两个可取值，它们分别用来表示完全两个对立的逻辑状态。",
+          "fact": "与普通代数不同,逻辑代数中的变量只有0和1两个可取值，它们分别用来表示完全两个对立的逻辑状态。",
+          "defined": true,
+          "order": 5
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "name": "第2页要点",
+      "evidence": [
+        {
+          "page": 2,
+          "title": "",
+          "text": "电路状态表",
+          "fact": "电路状态表",
+          "defined": false,
+          "order": 7
+        },
+        {
+          "page": 2,
+          "title": "",
+          "text": "开关S1",
+          "fact": "开关S1",
+          "defined": false,
+          "order": 8
+        },
+        {
+          "page": 2,
+          "title": "",
+          "text": "开关S2",
+          "fact": "开关S2",
+          "defined": false,
+          "order": 9
+        },
+        {
+          "page": 2,
+          "title": "",
+          "text": "１．与运算",
+          "fact": "１．与运算",
+          "defined": false,
+          "order": 10
+        },
+        {
+          "page": 2,
+          "title": "",
+          "text": "与逻辑举例",
+          "fact": "与逻辑举例",
+          "defined": false,
+          "order": 12
+        }
+      ]
+    },
+    {
+      "id": "K6",
+      "name": "(1) 与逻辑",
+      "evidence": [
+        {
+          "page": 2,
+          "title": "",
+          "text": "(1) 与逻辑:只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+          "fact": "只有当决定某一事件的条件全部具备时，这一事件才会发生。这种因果关系称为与逻辑关系。",
+          "defined": true,
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": "K7",
+      "name": "第3页要点",
+      "evidence": [
+        {
+          "page": 3,
+          "title": "",
+          "text": "逻辑真值表",
+          "fact": "逻辑真值表",
+          "defined": false,
+          "order": 13
+        },
+        {
+          "page": 3,
+          "title": "",
+          "text": "与逻辑举例状态表",
+          "fact": "与逻辑举例状态表",
+          "defined": false,
+          "order": 14
+        },
+        {
+          "page": 3,
+          "title": "",
+          "text": "开关S1",
+          "fact": "开关S1",
+          "defined": false,
+          "order": 15
+        },
+        {
+          "page": 3,
+          "title": "",
+          "text": "开关S2",
+          "fact": "开关S2",
+          "defined": false,
+          "order": 16
+        },
+        {
+          "page": 3,
+          "title": "",
+          "text": "逻辑表达式",
+          "fact": "逻辑表达式",
+          "defined": false,
+          "order": 17
+        },
+        {
+          "page": 3,
+          "title": "",
+          "text": "与逻辑符号",
+          "fact": "与逻辑符号",
+          "defined": false,
+          "order": 19
+        },
+        {
+          "page": 3,
+          "title": "",
+          "text": "１．与运算",
+          "fact": "１．与运算",
+          "defined": false,
+          "order": 20
+        }
+      ]
+    },
+    {
+      "id": "K8",
+      "name": "与逻辑",
+      "evidence": [
+        {
+          "page": 3,
+          "title": "",
+          "text": "与逻辑： L = A ·Ｂ= AB",
+          "fact": "L = A ·Ｂ= AB",
+          "defined": true,
+          "order": 18
+        }
+      ]
+    },
+    {
+      "id": "K9",
+      "name": "第4页要点",
+      "evidence": [
+        {
+          "page": 4,
+          "title": "",
+          "text": "电路状态表",
+          "fact": "电路状态表",
+          "defined": false,
+          "order": 21
+        },
+        {
+          "page": 4,
+          "title": "",
+          "text": "开关S1",
+          "fact": "开关S1",
+          "defined": false,
+          "order": 22
+        },
+        {
+          "page": 4,
+          "title": "",
+          "text": "开关S2",
+          "fact": "开关S2",
+          "defined": false,
+          "order": 23
+        },
+        {
+          "page": 4,
+          "title": "",
+          "text": "２、或运算",
+          "fact": "２、或运算",
+          "defined": false,
+          "order": 24
+        },
+        {
+          "page": 4,
+          "title": "",
+          "text": "只要在决定某一事件的各种条件中，有一个或几个条件具备时，这一事件就会发生。这种因果关系称为或逻辑关系。",
+          "fact": "只要在决定某一事件的各种条件中，有一个或几个条件具备时，这一事件就会发生。这种因果关系称为或逻辑关系。",
+          "defined": false,
+          "order": 25
+        },
+        {
+          "page": 4,
+          "title": "",
+          "text": "或逻辑举例",
+          "fact": "或逻辑举例",
+          "defined": false,
+          "order": 26
+        }
+      ]
+    },
+    {
+      "id": "K10",
+      "name": "第5页要点",
+      "evidence": [
+        {
+          "page": 5,
+          "title": "",
+          "text": "逻辑真值表",
+          "fact": "逻辑真值表",
+          "defined": false,
+          "order": 27
+        },
+        {
+          "page": 5,
+          "title": "",
+          "text": "或逻辑举例状态表",
+          "fact": "或逻辑举例状态表",
+          "defined": false,
+          "order": 28
+        },
+        {
+          "page": 5,
+          "title": "",
+          "text": "开关S1",
+          "fact": "开关S1",
+          "defined": false,
+          "order": 29
+        },
+        {
+          "page": 5,
+          "title": "",
+          "text": "开关S2",
+          "fact": "开关S2",
+          "defined": false,
+          "order": 30
+        },
+        {
+          "page": 5,
+          "title": "",
+          "text": "逻辑表达式",
+          "fact": "逻辑表达式",
+          "defined": false,
+          "order": 31
+        },
+        {
+          "page": 5,
+          "title": "",
+          "text": "或逻辑符号",
+          "fact": "或逻辑符号",
+          "defined": false,
+          "order": 33
+        },
+        {
+          "page": 5,
+          "title": "",
+          "text": "２、或运算",
+          "fact": "２、或运算",
+          "defined": false,
+          "order": 34
+        }
+      ]
+    },
+    {
+      "id": "K11",
+      "name": "或逻辑",
+      "evidence": [
+        {
+          "page": 5,
+          "title": "",
+          "text": "或逻辑： L = A +Ｂ",
+          "fact": "L = A +Ｂ",
+          "defined": true,
+          "order": 32
+        }
+      ]
+    },
+    {
+      "id": "K12",
+      "name": "第6页要点",
+      "evidence": [
+        {
+          "page": 6,
+          "title": "",
+          "text": "非逻辑举例状态表",
+          "fact": "非逻辑举例状态表",
+          "defined": false,
+          "order": 35
+        },
+        {
+          "page": 6,
+          "title": "",
+          "text": "3. 非运算",
+          "fact": "3. 非运算",
+          "defined": false,
+          "order": 36
+        },
+        {
+          "page": 6,
+          "title": "",
+          "text": "事件发生的条件具备时，事件不会发生；事件发生的条件不具备时，事件发生。这种因果关系称为非逻辑关系。",
+          "fact": "事件发生的条件具备时，事件不会发生；事件发生的条件不具备时，事件发生。这种因果关系称为非逻辑关系。",
+          "defined": false,
+          "order": 37
+        },
+        {
+          "page": 6,
+          "title": "",
+          "text": "非逻辑举例",
+          "fact": "非逻辑举例",
+          "defined": false,
+          "order": 38
+        }
+      ]
+    },
+    {
+      "id": "K13",
+      "name": "第7页要点",
+      "evidence": [
+        {
+          "page": 7,
+          "title": "",
+          "text": "非逻辑真值表",
+          "fact": "非逻辑真值表",
+          "defined": false,
+          "order": 39
+        },
+        {
+          "page": 7,
+          "title": "",
+          "text": "非逻辑符号",
+          "fact": "非逻辑符号",
+          "defined": false,
+          "order": 40
+        },
+        {
+          "page": 7,
+          "title": "",
+          "text": "逻辑表达式",
+          "fact": "逻辑表达式",
+          "defined": false,
+          "order": 41
+        },
+        {
+          "page": 7,
+          "title": "",
+          "text": "L = A",
+          "fact": "L = A",
+          "defined": false,
+          "order": 42
+        },
+        {
+          "page": 7,
+          "title": "",
+          "text": "非逻辑举例状态表",
+          "fact": "非逻辑举例状态表",
+          "defined": false,
+          "order": 43
+        },
+        {
+          "page": 7,
+          "title": "",
+          "text": "3. 非运算",
+          "fact": "3. 非运算",
+          "defined": false,
+          "order": 44
+        }
+      ]
+    },
+    {
+      "id": "K14",
+      "name": "第8页要点",
+      "evidence": [
+        {
+          "page": 8,
+          "title": "",
+          "text": "两输入变量与非 逻辑真值表",
+          "fact": "两输入变量与非 逻辑真值表",
+          "defined": false,
+          "order": 45
+        },
+        {
+          "page": 8,
+          "title": "",
+          "text": "与非逻辑符号",
+          "fact": "与非逻辑符号",
+          "defined": false,
+          "order": 46
+        },
+        {
+          "page": 8,
+          "title": "",
+          "text": "4. 几种常用复合逻辑运算",
+          "fact": "4. 几种常用复合逻辑运算",
+          "defined": false,
+          "order": 47
+        },
+        {
+          "page": 8,
+          "title": "",
+          "text": "与非逻辑表达式",
+          "fact": "与非逻辑表达式",
+          "defined": false,
+          "order": 48
+        },
+        {
+          "page": 8,
+          "title": "",
+          "text": "L = A · B",
+          "fact": "L = A · B",
+          "defined": false,
+          "order": 49
+        },
+        {
+          "page": 8,
+          "title": "",
+          "text": "1)与非运算",
+          "fact": "1)与非运算",
+          "defined": false,
+          "order": 50
+        }
+      ]
+    },
+    {
+      "id": "K15",
+      "name": "第9页要点",
+      "evidence": [
+        {
+          "page": 9,
+          "title": "",
+          "text": "两输入变量或非 逻辑真值表",
+          "fact": "两输入变量或非 逻辑真值表",
+          "defined": false,
+          "order": 51
+        },
+        {
+          "page": 9,
+          "title": "",
+          "text": "或非逻辑符号",
+          "fact": "或非逻辑符号",
+          "defined": false,
+          "order": 52
+        },
+        {
+          "page": 9,
+          "title": "",
+          "text": "2)或非运算",
+          "fact": "2)或非运算",
+          "defined": false,
+          "order": 53
+        },
+        {
+          "page": 9,
+          "title": "",
+          "text": "L = A+B",
+          "fact": "L = A+B",
+          "defined": false,
+          "order": 54
+        },
+        {
+          "page": 9,
+          "title": "",
+          "text": "或非逻辑表达式",
+          "fact": "或非逻辑表达式",
+          "defined": false,
+          "order": 55
+        }
+      ]
+    },
+    {
+      "id": "K16",
+      "name": "第10页要点",
+      "evidence": [
+        {
+          "page": 10,
+          "title": "",
+          "text": "3 ) 异或逻辑",
+          "fact": "3 ) 异或逻辑",
+          "defined": false,
+          "order": 56
+        },
+        {
+          "page": 10,
+          "title": "",
+          "text": "若两个输入变量的值相异，输出为1，否则为0。",
+          "fact": "若两个输入变量的值相异，输出为1，否则为0。",
+          "defined": false,
+          "order": 57
+        },
+        {
+          "page": 10,
+          "title": "",
+          "text": "异或逻辑真值表",
+          "fact": "异或逻辑真值表",
+          "defined": false,
+          "order": 58
+        },
+        {
+          "page": 10,
+          "title": "",
+          "text": "异或逻辑符号",
+          "fact": "异或逻辑符号",
+          "defined": false,
+          "order": 59
+        },
+        {
+          "page": 10,
+          "title": "",
+          "text": "异或逻辑表达式",
+          "fact": "异或逻辑表达式",
+          "defined": false,
+          "order": 60
+        },
+        {
+          "page": 10,
+          "title": "",
+          "text": "L= A  B",
+          "fact": "L= A  B",
+          "defined": false,
+          "order": 61
+        }
+      ]
+    },
+    {
+      "id": "K17",
+      "name": "第11页要点",
+      "evidence": [
+        {
+          "page": 11,
+          "title": "",
+          "text": "4 ) 同或运算",
+          "fact": "4 ) 同或运算",
+          "defined": false,
+          "order": 62
+        },
+        {
+          "page": 11,
+          "title": "",
+          "text": "若两个输入变量的值相同，输出为1，否则为0。",
+          "fact": "若两个输入变量的值相同，输出为1，否则为0。",
+          "defined": false,
+          "order": 63
+        },
+        {
+          "page": 11,
+          "title": "",
+          "text": "同或逻辑真值表",
+          "fact": "同或逻辑真值表",
+          "defined": false,
+          "order": 64
+        },
+        {
+          "page": 11,
+          "title": "",
+          "text": "同或逻辑逻辑符号",
+          "fact": "同或逻辑逻辑符号",
+          "defined": false,
+          "order": 65
+        },
+        {
+          "page": 11,
+          "title": "",
+          "text": "同或逻辑表达式",
+          "fact": "同或逻辑表达式",
+          "defined": false,
+          "order": 66
+        },
+        {
+          "page": 11,
+          "title": "",
+          "text": "L=AB+",
+          "fact": "L=AB+",
+          "defined": false,
+          "order": 67
+        },
+        {
+          "page": 11,
+          "title": "",
+          "text": "=AB",
+          "fact": "=AB",
+          "defined": false,
+          "order": 68
+        }
+      ]
+    }
+  ]
+}

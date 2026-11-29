@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "protocol_version": 2,
+  "repeat_identical": true,
+  "sha256": "7fa3267c697e9f432e850d954df350be4f8fedf1422541ac665530ac711893ed",
+  "configs": 12,
+  "strategy_rows": 36,
+  "pending_review_questions": 19,
+  "invariants": [
+    "补题题数不变",
+    "补题不丢原覆盖",
+    "题目来源匹配",
+    "输出不超过请求题数",
+    "覆盖策略达到当前候选池的标签覆盖上限"
+  ],
+  "not_verified": [
+    "题目语义正确性",
+    "真实知识点覆盖",
+    "学习效果",
+    "模型效果"
+  ]
+}
