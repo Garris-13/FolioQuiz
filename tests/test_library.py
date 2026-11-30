@@ -67,6 +67,22 @@ class LibraryTests(unittest.TestCase):
         saved=self.c.post('/api/history',json=dict(config=config,result=result,strategy='coverage')).json()
         restored=self.c.post('/api/history/'+saved['id']+'/restore').json()
         self.assertEqual(restored['course']['library'],a['library'])
+
+    def test_history_keeps_old_revision_after_library_save(self):
+        a=self.upload();p=a['points'][0]
+        self.c.post('/api/library/card',json=dict(session=a['session'],point=p['id'],core='保存前核心',status='confirmed'))
+        a=self.c.post('/api/library/save',json={'session':a['session']}).json()
+        config=dict(session=a['session'],ids=[p['id']],count=1)
+        result=self.c.post('/api/compare',json=config).json()
+        saved=self.c.post('/api/history',json=dict(config=config,result=result,strategy='coverage')).json()
+        self.c.post('/api/library/card',json=dict(session=a['session'],point=p['id'],core='修订后核心',status='pending'))
+        later=self.c.post('/api/library/save',json={'session':a['session']}).json()
+        self.assertEqual(later['library']['revision'],a['library']['revision']+1)
+        restored=self.c.post('/api/history/'+saved['id']+'/restore').json()
+        point=next(x for x in restored['course']['points'] if x['id']==p['id'])
+        self.assertEqual(point['core'],'保存前核心')
+        self.assertEqual(point['status'],'confirmed')
+        self.assertEqual(restored['course']['library']['revision'],a['library']['revision'])
     def test_structure_and_input_errors(self):
         data=lib.split(self.raw)
         self.assertTrue(data['blocks']);self.assertTrue(all(p['status']=='pending' for p in data['points']))

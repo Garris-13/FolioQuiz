@@ -117,13 +117,16 @@ def install(api):
         item,base,config=context(s,owner)
         if not item['data'].get('library'):raise HTTPException(422,'请先将课件入库。')
         proposed,token=await run_in_threadpool(service.as_principal,principal,flow.cards,s.provider,base['knowledge'])
-        service.annotate(token,course_hash=service.digest(item['data']),selected_ids=s.ids)
-        return dict(cards=proposed,call_id=token,note='模型建议尚未采纳。采纳后替换本次选中的知识卡，原始内容块保留，新卡仍待核对。')
+        service.annotate(token,course_hash=service.digest(item['data']),selected_ids=s.ids,
+                         proposal_session=s.session)
+        return dict(cards=proposed,call_id=token,note='模型建议尚未写入课件。采纳后：建议引用到的选中卡会被替换为新卡；选中但未被建议引用的原卡保留；未勾选的卡不动。原始内容块始终保留，新卡仍待核对。')
 
     @app.post('/api/models/cards/accept')
     def accept(request:Request,s:AcceptRequest):
         owner=api.owner(request)
         record=service.audit(s.call_id,owner)
+        if record.get('proposal_session') != s.session:
+            raise HTTPException(409,'请在生成建议的编辑会话中采纳，或重新生成建议。')
         if record.get('task')!='整理知识卡' or record.get('status')!='validated':raise HTTPException(422,'没有可采纳的有效建议')
         with api.lock:
             item=api.get_session(s.session,owner)
@@ -132,13 +135,18 @@ def install(api):
             evidence={f"{p['id']}:{e['order']}":e for p in data['points'] if p['id'] in ids for e in p['evidence'] if e.get('enabled',True)}
             new=[]
             for c in record['validated']:
+                if any(i not in evidence for i in c['source_ids']):raise HTTPException(422,'建议引用了当前不可用的原文，请重新生成。')
                 new.append(dict(id='M'+uuid.uuid4().hex[:12],name=c['name'],chapter=c['chapter'],core=c['core'],conditions=c['conditions'],status='pending',
                                 evidence=[deepcopy(evidence[i]) for i in c['source_ids']],model_call_id=s.call_id))
-            remaining=[p for p in data['points'] if p['id'] not in ids]
-            if {api.key(p['name']) for p in remaining}&{api.key(p['name']) for p in new}:raise HTTPException(409,'建议与未选知识点同名，请调整范围后重新整理。')
-            data['points']=remaining+new
+            # Replace only selected cards whose evidence appears in accepted suggestions; keep the rest.
+            covered={sid.rsplit(':',1)[0] for c in record['validated'] for sid in c['source_ids']}
+            if not covered<=set(ids):raise HTTPException(422,'建议引用了本次未选中的知识点，请重新生成。')
+            kept=[p for p in data['points'] if p['id'] not in covered]
+            if {api.key(p['name']) for p in kept}&{api.key(p['name']) for p in new}:raise HTTPException(409,'建议与未替换知识点同名，请调整范围后重新整理。')
+            data['points']=kept+new
             item['undo'].append(item['data']);item['undo']=item['undo'][-20:];item['data']=data
-            return dict(session=s.session,file=item['name'],**deepcopy(data))
+            untouched=sorted(set(ids)-covered)
+            return dict(session=s.session,file=item['name'],accepted=len(new),replaced=sorted(covered),kept_selected=untouched,**deepcopy(data))
 
     @app.get('/api/models/runs/{token}')
     def audit(request:Request,token:str):return service.audit(token,api.owner(request))

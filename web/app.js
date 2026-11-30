@@ -24,7 +24,8 @@ for(const b of document.querySelectorAll('[data-delta]'))b.addEventListener('cli
 function setBusy(value){busy=value;$('controls').disabled=value;$('controls').setAttribute('aria-busy',String(value));}
 async function request(url,options={}){const r=await fetch(url,options);if(!r.ok){let d;try{d=await r.json();}catch{}if(d?.code==='auth_required'||d?.code==='password_change_required')expired();throw Error(typeof d?.detail==='string'?d.detail:`操作失败（${r.status}），请重试。`);}return r;}
 async function action(work){if(busy)return;setBusy(true);try{await work();}catch(e){notice(e instanceof TypeError?'无法连接本机服务，请检查启动窗口是否仍在运行。':e.message,true);}finally{setBusy(false);}}
-function renderCourse(data,isDemo){cardProposal=null;$('model-card-proposals').replaceChildren();const sessionBefore=course?.session;course=data;editingLibrary=true;syncCoursePages();invalidate();$('workspace').hidden=false;$('welcome').hidden=true;$('filename').textContent=data.file;$('sample-label').textContent=isDemo?'自编演示样例':'已上传课件';$('filemeta').textContent=`${data.pages} 页 · ${data.points.length} 个候选知识点 · 未提取正文页：${data.skipped.join('、')||'无'}`;$('points').replaceChildren();
+function dropProposal(message){if(!cardProposal)return;cardProposal=null;$('model-card-proposals').replaceChildren();if(message)notice(message);}
+function renderCourse(data,isDemo){dropProposal();const sessionBefore=course?.session;course=data;editingLibrary=true;syncCoursePages();invalidate();$('workspace').hidden=false;$('welcome').hidden=true;$('filename').textContent=data.file;$('sample-label').textContent=isDemo?'自编演示样例':'已上传课件';$('filemeta').textContent=`${data.pages} 页 · ${data.points.length} 个候选知识点 · 未提取正文页：${data.skipped.join('、')||'无'}`;$('points').replaceChildren();
  const same=sessionBefore===data.session;
  if(!same){libraryDirty=false;selectedIds=new Set(data.points.length<=8?data.points.map(p=>p.id):[]);pointOffset=0;$('point-query').value='';$('source-query').value='';}
  else selectedIds=new Set([...selectedIds].filter(id=>data.points.some(p=>p.id===id)));
@@ -49,7 +50,7 @@ function showResult(){renderModelLabels();renderRepair();const total=result.know
 const verdictText=value=>value===true?'是':value===false?'否':'未核对';
 function verdictChip(label,value){return node('span',`${label}：${verdictText(value)}`,'q-tag verdict '+(value===true?'yes':value===false?'no':'pending'));}
 function showQuestions(){document.querySelectorAll('[data-strategy]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.strategy===strategy)));$('questions').setAttribute('aria-labelledby',strategy+'-tab');$('questions').replaceChildren();renderReviewSummary();result[strategy].questions.forEach((q,i)=>{const el=node('article',undefined,'question'),head=node('div',undefined,'q-head'),meta=node('div',undefined,'q-meta');meta.append(node('span',`${q.point} · ${q.concept}`,'q-tag point'),node('span',`来源第 ${q.source_page} 页`,'q-tag'));const type={cloze:'原句填空',short_answer:'要点简答'}[q.question_type];if(type)meta.append(node('span',type,'q-tag'));if(q.difficulty==='guided')meta.append(node('span','附答案线索','q-tag'));if(q.model_call_id)meta.append(node('span','模型生成','q-tag model'));meta.append(verdictChip('考查',q.review?.actually_tests_point),verdictChip('答案',q.review?.answer_correct));if(q.review?.reviewer)meta.append(node('span','核对人：'+q.review.reviewer,'q-tag'));head.append(node('span',String(i+1),'q-no'),meta);el.append(head,node('h3',q.stem));const answer=node('div',undefined,'answer');answer.append(node('strong','参考答案'),node('span',q.answer));el.append(answer);if(q.explanation){const explain=node('div',undefined,'answer explanation');explain.append(node('strong','解析'),node('span',q.explanation));el.append(explain);}const tools=node('div',undefined,'q-tools'),source=node('details',undefined,'q-source');source.append(node('summary','查看课件原文'),node('p',q.source_text,'evidence'));tools.append(source);appendQuestionEditor(tools,q,i);el.append(tools);$('questions').append(el);});}
-$('generate').addEventListener('click',()=>action(async()=>{const s=selection(),provider=$('model-provider').value;notice(provider?'正在调用模型，最长等待90秒；失败不自动重试…':'正在生成两组练习…');const next=await (await request(provider?'/api/models/generate':'/api/compare',options(provider?{...s,provider,model:$('model-choice').value,effort:$('model-effort').value||'off'}:s))).json();result=next;strategy='coverage';showResult();notice('练习已生成，原文依据可展开查看。');}));
+$('generate').addEventListener('click',()=>action(async()=>{const s=selection(),provider=$('model-provider').value,model=$('model-choice').value;if(provider){if($('model-choice').dataset.provider!==provider||!catalogModels.some(m=>m.id===model))throw Error('模型列表尚未与当前服务商对齐，请重新选择服务商后再生成。');}notice(provider?'正在调用模型，最长等待90秒；失败不自动重试…':'正在生成两组练习…');const next=await (await request(provider?'/api/models/generate':'/api/compare',options(provider?{...s,provider,model,effort:$('model-effort').value||'off'}:s))).json();result=next;strategy='coverage';showResult();notice('练习已生成，原文依据可展开查看。');}));
 document.querySelectorAll('[data-strategy]').forEach(b=>b.addEventListener('click',()=>{strategy=b.dataset.strategy;if(result)showQuestions();}));
 $('export').addEventListener('click',()=>action(async()=>{if(!result)return;const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=node('a');link.href=url;link.download=course.file.replace(/\.(pptx|pdf)$/i,'')+'_出题记录.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notice('已下载当前结果，包含补题前后记录（如已补题）和来源。');}));
 
@@ -65,7 +66,7 @@ function appendEditor(row,p){
   for(const input of [name,chapter,...Object.values(fields),...checks.map(([c])=>c)])input.addEventListener('input',()=>{if(status.value==='confirmed'){status.value='pending';hint.textContent='内容已修改，状态已改回“待核对”。核对无误后请重新选择“已确认”再保存。';}});}
  const save=node('button',card?'保存知识卡':'保存知识点','primary');save.type='button';save.addEventListener('click',()=>editKnowledge({operation:'update',ids:[p.id],name:name.value,chapter:chapter.value,orders:checks.filter(([c])=>c.checked).map(([,o])=>o),...(card?{core:fields.core.value,conditions:fields.conditions.value,status:status.value}:{})}));box.append(save);row.append(box);
 }
-async function editKnowledge(edit){await action(async()=>{if(!course)throw Error('请先载入课件。');const selected=chosen(),isDemo=$('sample-label').textContent==='自编演示样例';const enabled=points=>points.flatMap(p=>p.evidence).filter(e=>e.enabled!==false).length,before=course.points.filter(p=>selected.includes(p.id));const data=await (await request('/api/knowledge',options({session:course.session,...edit}))).json();renderCourse(data,isDemo);markLibrary(true);selectedIds=edit.operation==='merge'?new Set():new Set(selected.filter(id=>data.points.some(p=>p.id===id)));renderPoints();invalidate();
+async function editKnowledge(edit){await action(async()=>{if(!course)throw Error('请先载入课件。');if(cardProposal)dropProposal('课件已修改，未采纳的模型建议已清空，请重新生成。');const selected=chosen(),isDemo=$('sample-label').textContent==='自编演示样例';const enabled=points=>points.flatMap(p=>p.evidence).filter(e=>e.enabled!==false).length,before=course.points.filter(p=>selected.includes(p.id));const data=await (await request('/api/knowledge',options({session:course.session,...edit}))).json();renderCourse(data,isDemo);markLibrary(true);selectedIds=edit.operation==='merge'?new Set():new Set(selected.filter(id=>data.points.some(p=>p.id===id)));renderPoints();invalidate();
  const after=data.points.filter(p=>selected.includes(p.id)),empty=after.filter(p=>!p.evidence.some(e=>e.enabled!==false)).map(p=>p.name),off=enabled(before)-enabled(after),save=course.library?'请点击“保存整理到课件库”持久保存；':'';
  notice({merge:'已合并，勾选已清空，可继续选择下一组。来源页与原文已保留；可撤销最近20次编辑。',tidy:off?`已停用 ${off} 条碎片或重复依据，涉及的卡改回待核对；原文仍保留，可在卡片中重新勾选或撤销。${empty.length?'以下卡已没有可出题依据：'+empty.slice(0,5).join('、')+(empty.length>5?' 等':'')+'。':''}`:'所选卡片没有可停用的碎片或重复依据。',update:edit.core!==undefined?`知识卡已保存，状态为“${cardStatus[edit.status]}”。${save}可撤销最近20次编辑。`:'知识点已更新，来源页与原文已保留。请重新生成；可撤销最近20次编辑。'}[edit.operation]||'已撤销上次编辑。');});}
 $('merge').addEventListener('click',()=>editKnowledge({operation:'merge',ids:chosen()}));
@@ -170,7 +171,7 @@ async function refreshModels(updated, resetId) {
   renderChoices('model-provider');
   await loadGenerationModels();
 }
-let catalogModels = [];
+let catalogModels = [], catalogSeq = 0;
 function updateEfforts(previous='off') {
   const levels=catalogModels.find(m=>m.id===$('model-choice').value)?.efforts || [];
   const select=$('model-effort');
@@ -179,24 +180,41 @@ function updateEfforts(previous='off') {
   $('effort-label').hidden=!levels.length;
 }
 async function loadGenerationModels(){
-  const provider=$('model-provider').value, select=$('model-choice');
+  const seq=++catalogSeq, provider=$('model-provider').value, select=$('model-choice');
   const previous=select.dataset.provider===provider?select.value:'', effort=$('model-effort').value;
   select.dataset.provider=provider;
   select.replaceChildren();catalogModels=[];updateEfforts();$('model-choice-label').hidden=!provider;
-  if(!provider)return;
-  const data=await(await request('/api/models/catalog/'+encodeURIComponent(provider))).json();
-  catalogModels=data.models;
-  select.replaceChildren(...catalogModels.map(m=>new Option(m.id,m.id)));
-  select.value=catalogModels.some(m=>m.id===previous)?previous:data.default;
-  updateEfforts(select.value===previous?effort:'off');
-  describeSettings();
-  if(data.warning)notice(data.warning);
+  if(!provider){describeSettings();return;}
+  try{
+    const data=await(await request('/api/models/catalog/'+encodeURIComponent(provider))).json();
+    if(seq!==catalogSeq||$('model-provider').value!==provider)return;
+    catalogModels=data.models;
+    select.replaceChildren(...catalogModels.map(m=>new Option(m.id,m.id)));
+    select.value=catalogModels.some(m=>m.id===previous)?previous:data.default;
+    updateEfforts(select.value===previous?effort:'off');
+    describeSettings();
+    if(data.warning)notice(data.warning);
+  }catch(e){
+    if(seq!==catalogSeq||$('model-provider').value!==provider)return;
+    catalogModels=[];select.replaceChildren();updateEfforts();describeSettings();
+    throw e;
+  }
 }
 $('model-provider').onchange=()=>action(async()=>{invalidate();await loadGenerationModels();});
 $('model-choice').onchange=()=>{invalidate();updateEfforts();};
 $('model-effort').onchange=invalidate;
 function renderModelLabels(){const m=result?.model;$('primary-strategy-label').textContent=m?'模型生成':'优先覆盖';$('coverage-tab').textContent=m?'模型生成的题目':'优先覆盖的题目';$('model-audit').hidden=!m;if(m)$('model-audit').href='/api/models/runs/'+encodeURIComponent(m.call_id);}
-$('model-cards').onclick=()=>action(async()=>{const provider=$('card-provider').value;if(!provider)throw Error('请在整理服务中选择已配置的模型。');const s=selection();notice('正在生成知识卡建议，尚不会修改当前内容…');cardProposal=await(await request('/api/models/cards',options({...s,count:3,provider}))).json();const box=$('model-card-proposals');box.replaceChildren(node('p',cardProposal.note));for(const c of cardProposal.cards){const d=node('details');d.open=true;d.append(node('summary',c.name+' · '+c.chapter),node('p',c.core),node('p','条件：'+(c.conditions||'原文未明确')),node('p','证据：'+c.source_ids.join('、')));box.append(d);}const accept=node('button','采纳建议并替换本次选中知识卡');accept.type='button';accept.onclick=()=>action(async()=>{const data=await(await request('/api/models/cards/accept',options({session:course.session,call_id:cardProposal.call_id}))).json();renderCourse(data,false);markLibrary(true);notice('已采纳到当前课件，新卡仍待核对。可撤销；请保存整理到课件库。');});box.append(accept);notice('模型建议已生成，请对照原文检查后决定是否采纳。');});
+function showCardProposals(proposal){
+  cardProposal=proposal;const box=$('model-card-proposals');box.replaceChildren();
+  const banner=node('div',undefined,'proposal-banner');banner.append(node('strong','模型建议（尚未写入当前编辑）'),node('p',proposal.note,'small'));box.append(banner);
+  for(const c of proposal.cards){const d=node('details');d.open=true;d.append(node('summary',c.name+' · '+c.chapter),node('p',c.core),node('p','条件：'+(c.conditions||'原文未明确')),node('p','证据：'+c.source_ids.join('、'),'small muted'));box.append(d);}
+  const actions=node('div',undefined,'proposal-actions'),accept=node('button','采纳建议','primary'),reject=node('button','放弃建议');
+  accept.type=reject.type='button';
+  accept.onclick=()=>action(async()=>{const data=await(await request('/api/models/cards/accept',options({session:course.session,call_id:cardProposal.call_id}))).json();const kept=data.kept_selected||[];renderCourse(data,false);markLibrary(true);notice(`已采纳 ${data.accepted||proposal.cards.length} 张建议卡${kept.length?'；选中但未被建议引用的 '+kept.length+' 张原卡已保留':''}。新卡仍待核对，可撤销；请保存整理到课件库。`);});
+  reject.onclick=()=>dropProposal('已放弃本次模型建议，当前知识卡未改动。');
+  actions.append(accept,reject);box.append(actions);
+}
+$('model-cards').onclick=()=>action(async()=>{const provider=$('card-provider').value;if(!provider)throw Error('请在整理服务中选择已配置的模型。');const s=selection();notice('正在生成知识卡建议，尚不会修改当前内容…');showCardProposals(await(await request('/api/models/cards',options({...s,count:3,provider}))).json());notice('模型建议已生成：右侧为建议，左侧为当前编辑内容；采纳前不会写入课件库。');});
 
 const views = {
   home: ['研习工作台', '选择功能开始使用，或点击中央圆球阅读系统指南。'],

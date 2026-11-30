@@ -108,15 +108,85 @@ class ModelTests(unittest.TestCase):
         d=self.course();config=self.config(d)
         r=self.c.post('/api/models/cards',json={**config,'provider':'deepseek'});self.assertEqual(r.status_code,200,r.text)
         token=r.json()['call_id'];a=self.c.post('/api/models/cards/accept',json={'session':d['session'],'call_id':token})
-        self.assertEqual(a.status_code,200,a.text);self.assertEqual(a.json()['points'][0]['status'],'pending')
+        self.assertEqual(a.status_code,200,a.text);body=a.json();self.assertEqual(body['points'][0]['status'],'pending')
+        self.assertEqual(body['accepted'],1);self.assertEqual(len(body['replaced']),1)
         self.assertEqual(self.c.post('/api/models/cards/accept',json={'session':d['session'],'call_id':token}).status_code,409)
         undo=self.c.post('/api/knowledge',json={'session':d['session'],'operation':'undo'}).json()
         self.assertEqual(undo['points'],d['points'])
+
+    def test_proposal_is_bound_to_editing_session(self):
+        first = self.course()
+        token = self.c.post('/api/models/cards', json={**self.config(first), 'provider':'deepseek'}).json()['call_id']
+        second = self.course()
+        self.assertNotEqual(first['session'], second['session'])
+        self.assertEqual(first['points'], second['points'])
+        response = self.c.post('/api/models/cards/accept', json={'session':second['session'], 'call_id':token})
+        self.assertEqual(response.status_code, 409)
+
+    def test_partial_accept_keeps_uncovered_and_unselected(self):
+        d=self.course();ids=[p['id'] for p in d['points']];selected,unselected=ids[:2],ids[2:]
+        original=FakeOpener.open
+        def one_card(opener,request,timeout):
+            response=json.load(original(opener,request,timeout))
+            content=json.loads(response['choices'][0]['message']['content'])
+            content['cards']=content['cards'][:1]
+            response['choices'][0]['message']['content']=json.dumps(content)
+            return io.BytesIO(json.dumps(response).encode())
+        with patch.object(FakeOpener,'open',one_card):
+            r=self.c.post('/api/models/cards',json={**self.config(d),'ids':selected,'provider':'deepseek'})
+        self.assertEqual(r.status_code,200,r.text);token=r.json()['call_id']
+        accepted=self.c.post('/api/models/cards/accept',json={'session':d['session'],'call_id':token})
+        self.assertEqual(accepted.status_code,200,accepted.text);body=accepted.json()
+        self.assertEqual(body['accepted'],1);self.assertEqual(body['replaced'],[selected[0]]);self.assertEqual(body['kept_selected'],[selected[1]])
+        names={p['name'] for p in body['points']}
+        self.assertTrue(any(p['id'].startswith('M') for p in body['points']))
+        self.assertIn(next(p['name'] for p in d['points'] if p['id']==selected[1]),names)
+        for p in d['points']:
+            if p['id'] in unselected:self.assertIn(p['name'],names)
+        self.assertEqual(len(body['points']),len(d['points']))
+        other=self.c.post('/api/library/import?filename=other.pptx',content=(BASE/'样例/数字电路.pptx').read_bytes()).json()
+        self.assertEqual(self.c.post('/api/models/cards/accept',json={'session':other['session'],'call_id':token}).status_code,409)
     def test_repair_no_call_is_exportable(self):
         d=self.course();config=self.config(d);result=self.c.post('/api/models/generate',json={**config,'provider':'deepseek'}).json()
         repaired=self.c.post('/api/models/repair',json={**config,'provider':'deepseek','call_id':result['model']['call_id']})
         self.assertEqual(repaired.status_code,200,repaired.text)
         self.assertEqual(self.c.post('/api/history',json=dict(config=config,result=repaired.json(),strategy='repaired')).status_code,200)
+
+    def test_repair_edit_history_restore_and_word(self):
+        from copy import deepcopy
+        d=self.course();config=self.config(d)
+        original=FakeOpener.open
+        def partial(opener,request,timeout):
+            response=json.load(original(opener,request,timeout))
+            content=json.loads(response['choices'][0]['message']['content'])
+            content['questions']=content['questions'][:1]
+            response['choices'][0]['message']['content']=json.dumps(content)
+            return io.BytesIO(json.dumps(response).encode())
+        with patch.object(FakeOpener,'open',partial):
+            generated=self.c.post('/api/models/generate',json={**config,'provider':'deepseek'}).json()
+        self.assertEqual(generated['coverage']['generated'],1)
+        fixed=self.c.post('/api/models/repair',json={**config,'provider':'deepseek','call_id':generated['model']['call_id']}).json()
+        self.assertEqual(fixed['repaired']['generated'],3)
+        q=fixed['repaired']['questions'][0];before=deepcopy(q)
+        q['original']=dict(stem=before['stem'],answer=before['answer'],explanation=before.get('explanation',''),review=deepcopy(before['review']))
+        q['stem']='补题后人工修改题干';q['answer']='人工答案';q['explanation']='人工解析'
+        q['review']=dict(actually_tests_point=True,answer_correct=True,note='核对通过',reviewer='tester',recorded_at='2026-11-29T00:00:00+00:00')
+        fixed['edit_history']=[dict(strategy='repaired',index=0,recorded_at=q['review']['recorded_at'],before=before,after=deepcopy(q))]
+        self.assertEqual(self.c.post('/api/models/repair',json={**config,'provider':'openai','call_id':generated['model']['call_id']}).status_code,422)
+        payload=dict(config=config,result=fixed,strategy='repaired')
+        saved=self.c.post('/api/history',json=payload);self.assertEqual(saved.status_code,200,saved.text)
+        answers=self.c.post('/api/export/word/answers',json=payload)
+        practice=self.c.post('/api/export/word/practice',json=payload)
+        self.assertEqual(answers.status_code,200);self.assertEqual(practice.status_code,200)
+        answer_text='\n'.join(p.text for p in Document(io.BytesIO(answers.content)).paragraphs)
+        practice_text='\n'.join(p.text for p in Document(io.BytesIO(practice.content)).paragraphs)
+        self.assertIn('补题后人工修改题干',answer_text);self.assertIn('人工答案',answer_text)
+        self.assertIn('补题后人工修改题干',practice_text);self.assertNotIn('人工答案',practice_text)
+        sessions.clear()
+        restored=self.c.post('/api/history/'+saved.json()['id']+'/restore').json()
+        self.assertEqual(restored['result']['repaired']['questions'][0]['stem'],'补题后人工修改题干')
+        self.assertEqual(restored['result']['repaired']['questions'][0]['review']['answer_correct'],True)
+        self.assertEqual(restored['strategy'],'repaired')
     def test_invalid_evidence_and_limits(self):
         d=self.course();config=self.config(d)
         bad={'questions':[dict(slot=0,point='K1',source_id='fake',stem='x',answer='x',explanation='x')]}

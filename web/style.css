@@ -595,7 +595,9 @@ body.signed-out main { max-width: none; margin: 0; padding: 0; }
 .reparse-item.only .card-status { background: #f4ecea; border-color: #e6cfc9; color: #8b433b; }
 #model-card-proposals details { padding: 8px 0; border-top: 1px solid #edf0ea; }
 #model-card-proposals summary { color: #1e3d30; font-weight: 700; cursor: pointer; }
-#model-card-proposals > button { margin-top: 8px; }
+#model-card-proposals .proposal-banner { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #edf0ea; }
+#model-card-proposals .proposal-banner strong { display: block; color: #1e3d30; }
+#model-card-proposals .proposal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
 @media (max-width: 1000px) {
   .library-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
