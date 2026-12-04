@@ -24,9 +24,22 @@ def validate_result(canonical, submitted):
         if not isinstance(after, dict):
             raise ValueError('修改后的题目无效。')
         allowed = {'stem','answer','explanation','review','original'}
+        if q.get('question_type')=='single':
+            allowed.add('options')
+            opts=after.get('options')
+            if (not isinstance(opts,list) or len(opts)!=4 or
+                any(not isinstance(v,str) or not v.strip() or len(v)>4000 for v in opts) or
+                len({v.strip() for v in opts})!=4 or after.get('answer') not in ('A','B','C','D')):
+                raise ValueError('单选题选项或答案无效。')
+        if q.get('question_type')=='judge' and after.get('answer') not in ('正确','错误'):
+            raise ValueError('判断题答案无效。')
+        if q.get('level') and q.get('question_type')=='cloze' and '___' not in str(after.get('stem','')):
+            raise ValueError('填空题缺少空位。')
         if {k:v for k,v in q.items() if k not in allowed} != {k:v for k,v in after.items() if k not in allowed}:
             raise ValueError('题目来源或知识点关联已被改变。')
         original = q.get('original', dict(stem=q['stem'],answer=q['answer'],explanation=q.get('explanation',''),review=deepcopy(q['review'])))
+        if q.get('question_type')=='single' and 'original' not in q:
+            original['options']=deepcopy(q['options'])
         if after.get('original') != original:
             raise ValueError('初始题目记录已被改变。')
         for field, limit, required in [('stem',8000,True),('answer',8000,True),('explanation',12000,False)]:

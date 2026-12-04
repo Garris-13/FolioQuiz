@@ -4,6 +4,7 @@ from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from backend.models.paper_agent import TYPES, LEVELS
 
 
 def render_word(result, strategy, answers=False):
@@ -30,6 +31,8 @@ def render_word(result, strategy, answers=False):
     names = dict(coverage='优先覆盖',baseline='课件顺序',repaired='补题后')
     if result.get('model'):
         names.update(coverage='模型生成',repaired='模型补题后')
+    if result.get('agent'):
+        names['coverage']='覆盖智能体' if result['agent'].get('mode')=='tool_agent' else '智能组卷'
     doc.add_paragraph(f"课件：{result['file']}\n策略：{names[strategy]}　题数：{len(result[strategy]['questions'])}")
     if answers:
         doc.add_paragraph('本版提供当前参考答案、课件依据和核对记录。生成题目与用户修改内容均需复核；原文依据不等于已经验证的教学解析。')
@@ -38,8 +41,13 @@ def render_word(result, strategy, answers=False):
         doc.add_paragraph('姓名：________________　日期：________________')
     for i,q in enumerate(result[strategy]['questions'],1):
         start = len(doc.paragraphs)
-        doc.add_paragraph(f'第{i}题', 'Heading 1')
+        title=f'第{i}题'
+        if q.get('level') in LEVELS and q.get('question_type') in TYPES:
+            title+=f"　{TYPES[q['question_type']]} · {LEVELS[q['level']]}"
+        doc.add_paragraph(title, 'Heading 1')
         doc.add_paragraph(q['stem'])
+        for letter, option in zip('ABCD', q.get('options', [])):
+            doc.add_paragraph(f'{letter}. {option}')
         if answers:
             doc.add_paragraph('参考答案', 'Heading 2')
             doc.add_paragraph(q['answer'])
@@ -47,6 +55,11 @@ def render_word(result, strategy, answers=False):
             doc.add_paragraph(f"关联知识点：{q['concept']}　来源：第{q['source_page']}页")
             doc.add_paragraph(q['source_text'])
             doc.add_paragraph(q.get('explanation') or '尚未补充解析；请结合上述课件依据核对答案。')
+            if strategy=='coverage' and result.get('agent'):
+                slot=result['agent']['slots'][i-1];verdict=slot['decision']
+                label={'keep':'保留','manual':'交人工核对','revise':'已修订，待核对','change_type':'已换题型，待核对'}[verdict['action']]
+                if slot.get('revised'):label='重写后'+label
+                doc.add_paragraph(f"生成时智能审题：{label}。{verdict['reason']}")
             review=q.get('review',{})
             status=lambda x:'是' if x is True else '否' if x is False else '未核对'
             doc.add_paragraph(f"确实考查知识点：{status(review.get('actually_tests_point'))}；答案正确：{status(review.get('answer_correct'))}。")

@@ -625,3 +625,19 @@ body.signed-out main { max-width: none; margin: 0; padding: 0; }
   .assist-controls label, .assist-controls button { width: 100%; }
   .point-tools { margin-left: 0; }
 }
+
+#practice-settings [hidden] { display: none !important; }
+#paper-config { margin-block: 1rem; }
+#paper-quotas { border: 1px solid #d4dde4; border-radius: .65rem; padding: .75rem; }
+#paper-quotas label { display: inline-flex; align-items: center; gap: .35rem; margin: .25rem .75rem .25rem 0; }
+#paper-quotas input { width: 4rem; }
+.agent-trace[hidden] { display: none; }
+.agent-trace { margin-top: 16px; padding: 16px 18px; background: #fcf8f2; border: 1px solid #ecdcc9; border-radius: 12px; }
+.agent-trace h3 { margin: 0; font-size: 16px; color: #5a3a1f; }
+.agent-trace ol { margin: 8px 0 0; padding-left: 1.2rem; }
+.agent-trace ol > li { margin-bottom: 10px; }
+.agent-trace ol > li p { margin: 2px 0; }
+.agent-trace ul { margin: 4px 0 0; padding-left: 1rem; list-style: none; font-size: 14px; overflow-wrap: anywhere; }
+.agent-trace ul .ok { color: #1f6b4c; }
+.agent-trace .fail { color: #9a4b2c; font-weight: 600; }
+#paper-mode { min-width: min(100%, 15rem); }

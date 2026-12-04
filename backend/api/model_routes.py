@@ -1,11 +1,12 @@
 from copy import deepcopy
 import uuid
-from typing import Literal
+from typing import Annotated, Literal
 from fastapi import HTTPException,Request
 from pydantic import BaseModel,Field,StrictInt
 from starlette.concurrency import run_in_threadpool
 from backend.models import model_service as service
 from backend.models import model_workflow as flow
+from backend.models import paper_agent, coverage_agent
 
 
 class SettingsEdit(BaseModel):
@@ -26,6 +27,11 @@ class ModelRequest(BaseModel):
     count:StrictInt=Field(default=3,ge=1,le=10)
     question_type:Literal['auto','short_answer','cloze']='auto'
     difficulty:Literal['standard','guided']='standard'
+
+
+class PaperRequest(ModelRequest):
+    level: Literal['auto','recall','understand','apply']='auto'
+    quotas: dict[paper_agent.Kind, Annotated[int, Field(strict=True,ge=0,le=10)]]=Field(default_factory=dict)
 
 
 class AcceptRequest(BaseModel):
@@ -79,9 +85,25 @@ def install(api):
 
     @app.post('/api/models/generate')
     async def generate(request:Request,s:ModelRequest):
+        return await create_paper(request,s)
+
+    @app.post('/api/models/agent')
+    async def agent(request:Request,s:PaperRequest):
+        return await create_paper(request,s,paper_agent.compose)
+
+    @app.post('/api/models/tool-agent')
+    async def tool_agent(request:Request,s:PaperRequest):
+        return await create_paper(request,s,coverage_agent.run)
+
+    async def create_paper(request,s,compose=None):
         principal=api.principal(request);owner=principal.user_id
         item,base,config=context(s,owner)
-        qs,token=await run_in_threadpool(service.with_selection,principal,s.provider,s.model,s.effort,flow.questions,base['knowledge'],s.count,s.question_type,s.difficulty)
+        args=(principal,s.provider,s.model,s.effort)
+        if compose:
+            qs,base['agent'],token=await run_in_threadpool(service.with_selection,*args,compose,
+                base['knowledge'],s.count,s.level,s.quotas,s.difficulty)
+        else:
+            qs,token=await run_in_threadpool(service.with_selection,*args,flow.questions,base['knowledge'],s.count,s.question_type,s.difficulty)
         base['coverage']=flow.batch(base['knowledge'],qs,s.count)
         base['model']=dict(provider=s.provider,call_id=token,model=service.audit(token,owner)['model'],effort=s.effort)
         service.annotate(token,canonical=base,config=config,course_hash=service.digest(item['data']))
@@ -96,6 +118,7 @@ def install(api):
         try:base=canonical({'model':{'call_id':s.call_id}},config,item['data'],owner)
         except ValueError as e:raise HTTPException(409,str(e)) from None
         if base['model']['provider']!=s.provider:raise HTTPException(422,'请使用原生成服务商补题。')
+        if 'agent' in base:raise HTTPException(422,'智能组卷已完成审题，请在题目卡中人工核对。')
         repaired,calls=await run_in_threadpool(service.with_selection,principal,s.provider,base['model']['model'],base['model'].get('effort','off'),flow.fix,base['knowledge'],base['coverage'],s.question_type,s.difficulty)
         with api.lock:
             if api.get_session(s.session,owner)['data']!=item['data']:raise HTTPException(409,'补题期间课件已修改，请重新生成。')
