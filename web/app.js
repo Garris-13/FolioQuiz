@@ -68,17 +68,74 @@ function selection(){const count=Number($('count').value),ids=chosen();if(!cours
 function options(payload){return {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};}
 function showResult(){renderModelLabels();renderRepair();$('repair').hidden=!!result.agent;const total=result.knowledge.length;for(const [key,id] of [['coverage','planned'],['baseline','baseline']]){const r=result[key];$(id).textContent=`${r.covered.length} / ${total}`;$(id+'-bar').value=total?r.covered.length/total:0;const missing=r.missing.map(x=>result.knowledge.find(p=>p.id===x)?.name||x);$(id+'-missing').textContent=missing.length?`未覆盖：${missing.join('、')}`:'全部考点均已覆盖';$(id+'-missing').className=missing.length?'missing':'missing none';}const lead=result.coverage.covered.length-result.baseline.covered.length;$('planned-flag').hidden=lead<=0;$('baseline-flag').hidden=lead>=0;$('quantity').textContent=`请求 ${result.coverage.requested} 道，实际生成 ${result.coverage.generated} 道。`+(result.coverage.generated<result.coverage.requested?'候选题不足，已按实际数量返回。':'');$('results').hidden=false;$('result-empty').hidden=true;updateSteps();showQuestions();}
 const verdictText=value=>value===true?'是':value===false?'否':'未核对';
-function verdictChip(label,value){return node('span',`${label}：${verdictText(value)}`,'q-tag verdict '+(value===true?'yes':value===false?'no':'pending'));}
-function showQuestions(){document.querySelectorAll('[data-strategy]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.strategy===strategy)));$('questions').setAttribute('aria-labelledby',strategy+'-tab');$('questions').replaceChildren();renderReviewSummary();result[strategy].questions.forEach((q,i)=>{const el=node('article',undefined,'question'),head=node('div',undefined,'q-head'),meta=node('div',undefined,'q-meta');meta.append(node('span',`${q.point} · ${q.concept}`,'q-tag point'),node('span',`来源第 ${q.source_page} 页`,'q-tag'));const type=paperTypes[q.question_type];if(type)meta.append(node('span',type,'q-tag'));if(q.difficulty==='guided')meta.append(node('span','附答案线索','q-tag'));if(q.model_call_id)meta.append(node('span','模型生成','q-tag model'));meta.append(verdictChip('考查',q.review?.actually_tests_point),verdictChip('答案',q.review?.answer_correct));if(q.review?.reviewer)meta.append(node('span','核对人：'+q.review.reviewer,'q-tag'));head.append(node('span',String(i+1),'q-no'),meta);el.append(head,node('h3',q.stem));for(const [n,opt] of (q.options||[]).entries())el.append(node('p','ABCD'[n]+'. '+opt));
-if(q.level)meta.append(node('span',paperLevels[q.level],'q-tag'));
-const step=result.agent?.slots[i];if(step&&strategy==='coverage'){
-  const trace=node('details',undefined,'q-source'),action=step.decision.action;
-  const labels={keep:'保留',manual:'需人工核对',revise:'已修订，待人工核对',change_type:'已换题型，待人工核对'};
-  trace.append(node('summary','智能审题 · '+(step.revised?'重写后':'')+labels[action]),node('p','规划：'+step.plan.reason),node('p','审题：'+step.decision.reason));
-  if(step.revised||action==='revise'||action==='change_type')trace.append(node('p','修订前：'+step.before.stem),node('p','原答案：'+step.before.answer));
-  el.append(trace);
+function questionHeading(q, index) {
+  const head = node('div', undefined, 'q-head');
+  head.append(node('span', '第 ' + String(index + 1).padStart(2, '0') + ' 题', 'q-number'));
+  const topic = node('div', undefined, 'q-topic');
+  if (q.point) topic.append(node('span', q.point, 'q-point-id'));
+  if (q.concept) topic.append(node('strong', q.concept));
+  head.append(topic);
+  if (q.source_page != null) head.append(node('span', `课件第 ${q.source_page} 页`, 'q-page'));
+  return head;
 }
-const answer=node('div',undefined,'answer');answer.append(node('strong','参考答案'),node('span',q.answer));el.append(answer);if(q.explanation){const explain=node('div',undefined,'answer explanation');explain.append(node('strong','解析'),node('span',q.explanation));el.append(explain);}const tools=node('div',undefined,'q-tools'),source=node('details',undefined,'q-source');source.append(node('summary','查看课件原文'),node('p',q.source_text,'evidence'));tools.append(source);appendQuestionEditor(tools,q,i);el.append(tools);$('questions').append(el);});}
+
+function questionReviewStatus(review = {}) {
+  const tests = review?.actually_tests_point, correct = review?.answer_correct;
+  let text = '待人工核对';
+  if (tests === true && correct === true) text = '已核对 · 考点与答案均通过';
+  else if (tests != null || correct != null) {
+    text = `考查目标考点：${verdictText(tests)}　答案正确：${verdictText(correct)}`;
+  }
+  if (review?.reviewer) text += ' · 核对人：' + review.reviewer;
+  return node('p', text, 'q-review-status');
+}
+
+function questionAudit(step) {
+  const trace = node('details', undefined, 'q-audit');
+  const action = step.decision.action;
+  const labels = {keep:'保留', manual:'需人工核对', revise:'已修订，待人工核对', change_type:'已换题型，待人工核对'};
+  trace.append(node('summary', '智能审题 · ' + (step.revised ? '重写后' : '') + labels[action]));
+  const notes = node('dl');
+  const fields = [['规划', step.plan.reason], ['审题', step.decision.reason]];
+  if (step.revised || action === 'revise' || action === 'change_type') {
+    fields.push(['修订前', step.before.stem], ['原答案', step.before.answer]);
+  }
+  for (const [label, value] of fields) notes.append(node('dt', label), node('dd', value));
+  trace.append(notes);
+  return trace;
+}
+
+function showQuestions() {
+  document.querySelectorAll('[data-strategy]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.strategy === strategy)));
+  const list = $('questions');
+  list.setAttribute('aria-labelledby', strategy + '-tab');
+  list.replaceChildren();
+  renderReviewSummary();
+  result[strategy].questions.forEach((q, i) => {
+    const el = node('article', undefined, 'question');
+    el.append(questionHeading(q, i), node('h3', q.stem));
+    const attributes = [paperTypes[q.question_type], paperLevels[q.level],
+      q.difficulty === 'guided' && '附答案线索', q.model_call_id && '模型生成'].filter(Boolean);
+    if (attributes.length) el.append(node('p', attributes.join('　·　'), 'q-attributes'));
+    for (const [n, opt] of (q.options || []).entries()) el.append(node('p', 'ABCD'[n] + '. ' + opt, 'q-option'));
+    const answer = node('div', undefined, 'answer');
+    answer.append(node('strong', '参考答案'), node('span', q.answer));
+    el.append(answer);
+    if (q.explanation) {
+      const explain = node('div', undefined, 'answer explanation');
+      explain.append(node('strong', '解析'), node('span', q.explanation));
+      el.append(explain);
+    }
+    const step = result.agent?.slots?.[i];
+    if (step && strategy === 'coverage') el.append(questionAudit(step));
+    const tools = node('div', undefined, 'q-tools'), source = node('details', undefined, 'q-source');
+    source.append(node('summary', '查看课件原文'), node('p', q.source_text, 'evidence'));
+    tools.append(source);
+    appendQuestionEditor(tools, q, i);
+    el.append(tools, questionReviewStatus(q.review));
+    list.append(el);
+  });
+}
 $('generate').addEventListener('click',()=>action(async()=>{const s=selection(),provider=$('model-provider').value,model=$('model-choice').value;if(provider){if($('model-choice').dataset.provider!==provider||!catalogModels.some(m=>m.id===model))throw Error('模型列表尚未与当前服务商对齐，请重新选择服务商后再生成。');}const agent=paperActive(),extra=agent?paperConfig():{};notice(agent?(toolAgent()?'智能体正在逐步查看原文、写题、检查覆盖与审题，最多 8 步，请等待…':'正在逐题规划、生成并审题，请等待…'):provider?'正在调用模型，最长等待90秒；失败不自动重试…':'正在生成两组练习…');const next=await (await request(agent?(toolAgent()?'/api/models/tool-agent':'/api/models/agent'):provider?'/api/models/generate':'/api/compare',options(provider?{...s,...extra,provider,model,effort:$('model-effort').value||'off'}:s))).json();result=next;strategy='coverage';showResult();notice('练习已生成，原文依据可展开查看。');}));
 document.querySelectorAll('[data-strategy]').forEach(b=>b.addEventListener('click',()=>{strategy=b.dataset.strategy;if(result)showQuestions();}));
 $('export').addEventListener('click',()=>action(async()=>{if(!result)return;const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=node('a');link.href=url;link.download=course.file.replace(/\.(pptx|pdf)$/i,'')+'_出题记录.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notice('已下载当前结果，包含补题前后记录（如已补题）和来源。');}));
